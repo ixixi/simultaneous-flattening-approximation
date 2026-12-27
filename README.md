@@ -9,8 +9,8 @@ Can separate low-rank matrix approximations for every split of a tensor be repla
 For each positive integer $n$, Theorem 1.1 gives a constant $C_n>0$ and a positive integer $N_n$. Let $X$ be a unit tensor on $d$ real or complex finite-dimensional factors. If every flattening has Frobenius distance at most $\varepsilon$ to the matrices of rank at most $n$, there exists a tensor $Y$ over the same field such that
 
 $$
-\operatorname{rank}Y_{[S]}\le n\quad\text{for every }S,\qquad
-\lVert X-Y\rVert_F\le C_n\sqrt d\,\varepsilon^{1/N_n}.
+\mathrm{rank}(Y_{[S]})\le n\quad\text{for every }S,\qquad
+\lVert X-Y\rVert_F\le C_n\sqrt{d}\varepsilon^{1/N_n}.
 $$
 
 The constants are chosen before the number and sizes of the factors. This assertion concerns matrix ranks of bipartitions. It gives neither a CP rank bound nor an efficient reconstruction algorithm. The supplement studies how to choose logarithmically many tests in advance.
