@@ -2,7 +2,7 @@
 
 YURI ODAGIRI · [ORCID](https://orcid.org/0009-0001-2250-1784)
 
-[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Formalization status](FORMALIZATION.md)
+[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Lean proof index](FORMALIZATION.md) · [Zenodo](https://doi.org/10.5281/zenodo.25689785) · [Hexagon](https://hexagonmath.org/2612.09302)
 
 Can separate low-rank matrix approximations for every split of a tensor be replaced by one tensor satisfying every split at once?
 
@@ -17,17 +17,22 @@ The constants are chosen before the number and sizes of the factors. This assert
 
 ## Lean development
 
-The [coordinate statement](SimApprox/Basic.lean) uses the squared Frobenius error in (2). The constants are shared by the real and complex instances. **Theorem 1.1 remains open in Lean.**
+The [proof index](FORMALIZATION.md) links all 12 numbered results in the preprint and all 5 in the supplement to Lean. Both PDFs include tables linking directly to this version of the proofs.
 
-For **rank one**, [the complete coordinate theorem](SimApprox/RankOne.lean) holds with $N=K=1$. The singleton cuts suffice. Their squared error budgets may differ, and one output tensor has squared error at most their sum.
+| Result | Lean declarations in `SimApprox` |
+|---|---|
+| Theorem 1.1 for every positive rank bound | [`main_metric`](SimApprox/Main.lean#L47), [`main_real_complex`](SimApprox/Main.lean#L41) |
+| Corollary 8.1 for small cuts | [`main_local`](SimApprox/Main.lean#L52) |
+| Theorem S1.1 for logarithmically many tests | [`main_tests`](SimApprox/Main.lean#L57), [`main_distinct_tests`](SimApprox/Main.lean#L70) |
 
-For general ranks, [the sequential criterion](SimApprox/Scale/Reduction.lean) and [active rank selection](SimApprox/Extract/Gap.lean) reduce (2) to a problem with an obstruction at the preceding rank. Other proved steps include [uniform block contractions](SimApprox/Cut/UniformBlock.lean), [lifting fixed polynomial equations](SimApprox/Poly/Complex.lean), and [transfer of the repaired rank bounds to all cuts](SimApprox/Core/ExactRank.lean). The [formalization table](FORMALIZATION.md) specifies the hypotheses and missing steps.
+The [comparison target](Solution.lean) is Theorem 1.1 in the equivalent squared-error form (2). The [audit](checks/Verify.lean) checks the declarations of the full development.
 
 Lean 4.37.1 and Mathlib revision `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` are pinned. From the repository root, fetch the relevant cache on first use, build the library and inspect the declaration types and axioms.
 
 ```sh
 lake exe cache get SimApprox
-lake build SimApprox
+lake build SimApprox Solution
+lake env lean checks/CheckMain.lean
 lake env lean checks/Verify.lean
 ```
 
@@ -47,3 +52,9 @@ done
 ## Prior work
 
 The [earlier exact rank-two paper](https://github.com/ixixi/tensor-flattening-tests) characterizes cut families over arbitrary fields. The current problem is metric and uses real or complex inner products. The manuscript contains the proof, context and references.
+
+## Version and licenses
+
+Preprint v1.1 completes the Lean proofs, makes the subsequence in Lemma 4.2 explicit and clarifies the operator norm in Lemma 6.2. Theorem 1.1 has the same statement as in the [first version](https://doi.org/10.5281/zenodo.25686936).
+
+The manuscripts and PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and project files are licensed under [Apache-2.0](LICENSE).

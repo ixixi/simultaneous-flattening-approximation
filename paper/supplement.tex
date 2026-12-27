@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[hmargin=26mm,vmargin=24mm,headheight=14pt]{geometry}
+\usepackage[hmargin=25mm,vmargin=20mm,headheight=14pt]{geometry}
 \usepackage{xcolor,booktabs}
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
@@ -35,7 +35,7 @@
 \clubpenalty=8000
 \widowpenalty=8000
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
-\date{Preprint \enspace$\cdot$\enspace 27 December 2026}
+\date{Preprint v1.1 \enspace$\cdot$\enspace 27 December 2026}
 \newcommand{\PaperTitle}{Logarithmic Tests for Bounded Flattening Rank}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint supplement}}
 \title{\bfseries\fontsize{18}{22}\selectfont\PaperTitle\\[4pt]
@@ -45,7 +45,7 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-At fixed rank $n$, a list of $O_n(\log d)$ cuts controls the largest Frobenius tail over all bipartitions of a $d$-factor tensor over the reals or complexes. The loss is polynomial in $d$ and linear in the observed tail. The order of the number of tests is necessary. We give a sufficient incidence condition and a counterexample to extending the two rank-two separation conditions unchanged. We use the small-side reduction and the simultaneous theorem of the main paper, which do not depend on this supplement.
+At fixed rank $n$, a list of $O_n(\log d)$ cuts controls the largest Frobenius tail over all bipartitions of a $d$-factor tensor over the reals or complexes. The loss is polynomial in $d$ and linear in the observed tail. For sufficiently large $d$, any fixed list forcing the exact rank bound needs at least $\lceil\log_2 d\rceil$ cuts if each local dimension is at least two. We give a sufficient incidence condition and a counterexample to extending the two rank-two separation conditions unchanged. We use the small-side reduction and the simultaneous theorem of the main paper, which do not depend on this supplement.
 \end{abstract}
 \section{Tests fixed before the input}
 Let $I=[d]$, $d\ge2$. For a finite-dimensional real or complex tensor $X$, let $E_k(S;X)$ be the Frobenius distance of its $S\mid S^c$ flattening to matrices of rank at most $k$. Put $\Gamma_k=\max_{S\subseteq I}E_k(S;X)$ and write $\Delta_k$ for the distance to tensors with all flattening ranks at most $k$, over the same field. We use two assertions from the main paper \cite{main}:
@@ -53,7 +53,7 @@ Let $I=[d]$, $d\ge2$. For a finite-dimensional real or complex tensor $X$, let $
  \Gamma_n&\le c_nd^{a_n}\max_{|S|\le n}E_n(S;X),\label{eq:red}\\
  \Delta_n&\le C_n\sqrt d\,\Gamma_n^{1/N_n}\quad(\norm X=1).\label{eq:sim}
 \end{align}
-Here $n\ge1$ is fixed and all constants depend on $n$ only.
+Here $n\ge1$ is a fixed integer and all constants depend on $n$ only.
 \begin{theorem}\label{thm:tests}
 For some constants $A_n,B_n,b_n>0$ and each $d$ there is a list $\mathcal C$ of at most $A_n\log(2d)$ subsets of $I$, independent of $X$, the local dimensions and the field, such that
 \[
@@ -62,7 +62,7 @@ For some constants $A_n,B_n,b_n>0$ and each $d$ there is a list $\mathcal C$ of 
 \]
 Consequently $\Delta_n\le D_n\sqrt d\,\eps^{\alpha_n}$ on the unit sphere for some $D_n,\alpha_n>0$ depending only on $n$.
 \end{theorem}
-We mark one side of each cut. Repetitions are allowed for counting, and trivial cuts are assigned zero error. Only distinct nontrivial unoriented cuts need be measured. Write
+We mark one side of each cut. Repetitions are allowed for counting, and trivial cuts are assigned zero error. Only distinct nontrivial unoriented cuts need be measured. We keep orientations and multiplicities when sampling in (F), since deleting entries may change the conditional distribution. Write
 \[
  \theta=\frac{\log(n+1)-\log n}{2\log(n+1)},\qquad
  \gamma=(1-\theta)\log(n+1)-\log n>0 .
@@ -79,7 +79,7 @@ Include each axis independently with probability $p$ in each independent entry. 
 \end{proof}
 
 \section{Compression independent of the original dimensions}
-Capping $X_{[T]}$ at height $s\ge0$ replaces each singular value $\sigma_a$ by $\min(\sigma_a,s)$, keeping the singular vectors fixed. This contraction on the $T$ side cannot increase a matrix tail for any cut with $T$ on one side.
+List singular values in decreasing order, padding with zeros. Capping $X_{[T]}$ at height $s\ge0$ replaces each singular value $\sigma_a$ by $\min(\sigma_a,s)$, keeping the singular vectors fixed. This contraction on the $T$ side cannot increase a matrix tail for any cut with $T$ on one side.
 \begin{lemma}\label{lem:intersection}
 For $T=A\cap B$ and $u,v\ge1$,
 \[
@@ -88,7 +88,7 @@ For $T=A\cap B$ and $u,v\ge1$,
 \end{lemma}
 \begin{proof}
 Let $k=4uv^2$ and $s=\sigma_k(X_{[T]})$. Assume $s>0$ and cap at this height, giving $Z$. Then
-$E_k(T;X)\le\norm Z$, $\norm Z\ge\sqrt k\,s$ and $\norm{Z_{[T]}}_{\op}=s$. Truncate the $B$ cut to at most $v$ terms $Z'=\sum_j x_j\otimes y_j$ with the $y_j$ orthonormal on $B^c$. Each $x_j$ is a contraction on $B^c$, so its $T$-flattening has operator norm at most $s$. The $A$-flattening of the term is up to permutations the Kronecker product of this matrix and the $A\setminus B$ flattening of $y_j$. Thus $\norm{Z'_{[A]}}_{\op}\le vs$. Project on the leading at most $u$ left directions of $Z_{[A]}$, using the projection $P$. We have
+$E_k(T;X)\le\norm Z$, $\norm Z\ge\sqrt k\,s$ and $\norm{Z_{[T]}}_{\op}=s$. Truncate the $B$ cut to at most $v$ terms $Z'=\sum_j x_j\otimes y_j$ with the $y_j$ orthonormal on $B^c$. Each $x_j=(\Id\otimes y_j^*)Z$ contracts only $B^c$, so its $T$-flattening has operator norm at most $s$. The $A$-flattening of the term is up to permutations the Kronecker product of this matrix and the $A\setminus B$ flattening of $y_j$. Thus $\norm{Z'_{[A]}}_{\op}\le vs$. Project on the leading at most $u$ left directions of $Z_{[A]}$, using the projection $P$. We have
 \[
  \norm Z\le\norm{(1-P)Z}+\norm{P(Z-Z')}+\norm{PZ'}
  \le E_u(A;X)+E_v(B;X)+\sqrt u\,vs.
@@ -102,7 +102,7 @@ Starting with $A_0=I$, intersect successively with the marked sides containing $
 \]
 
 \section{Averaging on complements}
-For a unit tensor $W$ define $h(B)$ as the entropy of the squared singular values across the $B$ cut, with natural logarithms. This is the von Neumann entropy of the reduced state. Complexification preserves the values in the real case. Strong subadditivity \cite{ruskai} gives $h(A)+h(B)\ge h(A\cup B)+h(A\cap B)$.
+For a unit tensor $W$ define $h(B)$ as the entropy of the squared singular values across the $B$ cut, with natural logarithms. This is the von Neumann entropy of the reduced state. For real input, complexification preserves the eigenvalues of the Gram matrix and hence $h$. Strong subadditivity \cite{ruskai} gives $h(A)+h(B)\ge h(A\cup B)+h(A\cap B)$.
 
 \begin{lemma}\label{lem:entropy}
 Let $D$ be a random subset of nonempty $J$ containing each element with probability at least $1-\theta$. Then $\mathbb E h(D)\ge(1-\theta)h(J)$. If the local dimensions are at most $R$ then for any cut $B$, writing $z=E_n(B;W)$,
@@ -145,7 +145,17 @@ The rank-two criteria of \cite{ranktwo} require simultaneous separation of any t
 \[
  |0000\rangle+|0011\rangle+|0102\rangle+|1110\rangle
 \]
-has tested ranks $2,2,2,3,3,3$ and rank four on $14\mid23$, as seen by the four distinct rows and columns on that cut. Adding $n-3$ disjoint product terms in fresh orthogonal directions on every axis increases each nontrivial rank by $n-3$. The two conditions therefore fail for every $n\ge3$. Condition (F) is sufficient and we make no necessity claim for it. The constants in the list construction can grow rapidly with $n$.
+has tested ranks $2,2,2,3,3,3$ and rank four on $14\mid23$, as seen by the four distinct rows and columns on that cut. Adding $n-3$ disjoint product terms in fresh orthogonal directions on every axis increases each nontrivial rank by $n-3$. Thus for every $n\ge3$ the two conditions together are insufficient to force rank at most $n$ on all cuts. Condition (F) is sufficient and we make no necessity claim for it. The constants in the list construction can grow rapidly with $n$.
+
+\smallhead{Lean 4 proofs}
+In the \texttt{SimApprox} namespace, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L70}{\texttt{main\_distinct\_tests}} gives both estimates after removing trivial cuts and identifying complementary cuts. We prove \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Entropy/Regroup.lean#L30}{\texttt{cut\_strong\_subadditivity}} over both fields. Lemma~\ref{lem:intersection} follows from the sharper $4uv$ bound in \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/CapIntersection.lean#L75}{\texttt{intersection\_linear}}.
+\par\smallskip
+{\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
+\ref{thm:tests} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L57}{\texttt{main\_tests}} & \ref{lem:entropy} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Entropy.lean#L29}{\texttt{entropy\_cover}}, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Entropy.lean#L153}{\texttt{finiteEntropy\_upper}} \\
+\ref{lem:list} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/List.lean#L245}{\texttt{test\_list}} & \ref{prop:lower} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Lower.lean#L152}{\texttt{fixed\_tests\_lower}} \\
+\ref{lem:intersection} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/CapIntersection.lean#L98}{\texttt{cap\_intersection}} & $\S$S4 & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Counterexample.lean#L189}{\texttt{rank\_two\_counterexample}} \\
+\end{tabular*}\par}
 
 \begin{thebibliography}{9}
 \bibitem{main} Y. Odagiri, \emph{Simultaneous Approximation by Tensors of Bounded Flattening Rank}, accompanying preprint, Theorem 1.1 and Proposition 2.2.

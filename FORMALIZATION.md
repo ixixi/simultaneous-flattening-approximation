@@ -1,58 +1,61 @@
-# Lean coverage of the preprint
+# Lean proofs of the preprint and supplement
 
-**The general case of Theorem 1.1 is open in Lean.** Equation (2) asks for one pair of constants for both fields, chosen before all tensor formats. In `Cutwise`, the approximant may depend on the cut. In `AllCuts`, a single array must meet every rank bound. The error budget is a sum of squared absolute values.
+All 17 numbered results have Lean proofs. The tables give entry points in the `SimApprox` namespace. Each link goes to the declaration in this revision. Some proofs use several declarations.
 
-The [audit file](checks/Verify.lean) prints the definitions, theorem types and axiom dependencies. Its type check of the full target records the quantifiers only. All names below are in the `SimApprox` namespace.
+## Reading the main theorem
 
-## What can be used directly
+For each positive integer $n$, the proof chooses a positive integer $N$ and a real $K>0$ before choosing the field, the number of factors or their dimensions. In [`Cutwise`](SimApprox/Basic.lean) each cut may use its own witness. In `AllCuts` a single tensor over the input field must satisfy every rank bound. The budget is the sum of squared absolute values, including in the complex case. For the distance form the constant is $C=K^{1/(2N)}$.
 
-- [Rank one](SimApprox/RankOne.lean) proves `rank_one_real_complex` with $N=K=1$ for every format. The stronger `simultaneous_rank_one` takes singleton witnesses with individual squared budgets. It returns one tensor satisfying all cuts and a bound by the sum of the budgets, even for unnormalized inputs.
-- [Endpoints](SimApprox/Endpoints.lean) handles zero error at every rank. [Reindexing](SimApprox/Cut/Reindex.lean) identifies matrix and array witnesses. [Local projection](SimApprox/Cut/Local.lean) preserves each cutwise budget and makes every singleton rank at most $n$, with squared error at most $d$ times the budget.
-- [The sequential form](SimApprox/Scale/Reduction.lean) and [the active rank criterion](SimApprox/Extract/Gap.lean) are each equivalent to the full common-constant target for positive $n$. In the second criterion one must still construct approximants for $2\le r\le n$ from negligible errors at rank $r$ and a power lower bound at rank $r-1$. The projected tensors are in the original coordinate spaces.
-- [Block contractions](SimApprox/Cut/UniformBlock.lean) and [polynomial lifting](SimApprox/Poly/Complex.lean) prove Lemmas 2.1 and 3.1. The lower bound in Lemma 2.1 is squared in Lean.
-- [Words](SimApprox/Core/Words.lean) and [exact reconstruction](SimApprox/Core/ExactRank.lean) give the algebraic implication from the ranks of (12) to every flattening of (13). The generators must commute, each site matrix must belong to the generated algebra and the absorbed matrix must be an invertible member of that algebra.
+## [Main paper](paper/main.pdf)
 
-## Boundaries of the partial results
+| Result | Lean declarations | Scope |
+|---|---|---|
+| Theorem 1.1 | [`main_metric`](SimApprox/Main.lean#L47), [`main_real_complex`](SimApprox/Main.lean#L41), [`simultaneous_iff_metric`](SimApprox/MetricClaim.lean#L53) | The distance bound (1) and the squared coordinate form (2), with the same constants for both fields. |
+| Lemma 2.1 | [`uniform_block`](SimApprox/Cut/UniformBlock.lean#L148) | A product contraction on a designated block. The uniform lower bound uses squared norms. |
+| Proposition 2.2 | [`small_sides_distance`](SimApprox/Distance.lean#L164) | The small-side estimate for arbitrary local dimensions. |
+| Lemma 3.1 | [`lift_fixed_system`](SimApprox/Poly/Lift.lean#L146), [`lift_complex_system`](SimApprox/Poly/Complex.lean#L123) | A fixed system on a subsequence, including complex coordinates and conjugation. |
+| Lemma 4.1 | [`reference_slices_moorePenrose`](SimApprox/Products/MoorePenrose.lean#L121), [`sliceStack_singularValue`](SimApprox/Products/SliceSpectra.lean#L56) | The Moore–Penrose formula and uniform bounds for slices and commutators. |
+| Lemma 4.2 | [`reference_repeated_spans`](SimApprox/Extract/SliceGenerators.lean#L65) | On a subsequence, disjoint supports allow each generator to be read repeatedly. |
+| Lemma 5.1 | [`repair_primary`](SimApprox/Algebra/Decomposition.lean#L39), [`PrimaryDecomposition.range_eq_joint`](SimApprox/Algebra/JointSpaces.lean#L105) | Commuting generators, the primary decomposition and conjugation symmetry. |
+| Lemma 6.1 | [`Products.recomputed_products`](SimApprox/Products/Recompute.lean#L101), [`Products.uniform_products`](SimApprox/Products/Uniform.lean#L125) | Uniform Frobenius bounds and stability under recomputing the normalized products. |
+| Lemma 6.2 | [`Products.simultaneous_fitted`](SimApprox/Products/Fitted.lean#L20), [`Products.normalized_coefficient_real`](SimApprox/Products/Real.lean#L102) | One coefficient array for all the sites. The real case follows by conjugation. |
+| Lemma 7.1 | [`Products.joint_contraction`](SimApprox/Products/JointBounds.lean#L110), [`Products.Sites.jointMatrix_mem`](SimApprox/Products/JointBounds.lean#L31) | A common functional with an invertible contraction and a moderate inverse. |
+| Lemma 7.2 | [`normalized_joint_readout`](SimApprox/Core/JointReadout.lean#L91) | Both word maps and one error estimate for every exceptional cut. |
+| Corollary 8.1 | [`main_local`](SimApprox/Main.lean#L52) | Simultaneous approximation using only errors on small sides. |
 
-The compressed estimate in B05 handles arbitrary column counts after the row factors have been compressed. The proof still needs to form the balanced blocks, transport the smaller cuts through the compression and lift the result. B09 still needs a small reference cut and the well-conditioned factorization in (5). B12 takes triangularization data as input for the second correction. B18 covers the real sign functional on unit vectors. Applying it to the product model and bounding the inverse are separate steps.
+## [Testing supplement](paper/supplement.pdf)
 
-In B19 the error estimate still needs the two word maps from (11). In B21 the bounded word matrices can be repaired on one subsequence with commutation and fixed polynomial constraints. Real descent is proved when the boundary matrices and generators are real. Encoding the full system, reconstructing the sites and controlling the perturbation of all long products remain open.
+| Result | Lean declarations | Scope |
+|---|---|---|
+| Theorem S1.1 | [`main_tests`](SimApprox/Main.lean#L57), [`main_distinct_tests`](SimApprox/Main.lean#L70) | One test list for both fields, for every format. The second declaration removes trivial cuts and repetitions up to complementation. |
+| Lemma S1.2 | [`test_list`](SimApprox/Supplement/List.lean#L245) | An input-independent list with the stated length and incidence condition (F). |
+| Lemma S2.1 | [`cap_intersection`](SimApprox/Supplement/CapIntersection.lean#L98), [`intersection_linear`](SimApprox/Supplement/CapIntersection.lean#L75) | The printed rank budget $4uv^2$ follows by monotonicity from the stronger $4uv$ estimate. |
+| Lemma S3.1 | [`entropy_cover`](SimApprox/Supplement/Entropy.lean#L29), [`finiteEntropy_upper`](SimApprox/Supplement/Entropy.lean#L153) | The covering inequality and the entropy bound in terms of the singular-value tail. |
+| Proposition S4.1 | [`fixed_tests_lower`](SimApprox/Supplement/Lower.lean#L152) | The lower bound for fixed tests when every local dimension is at least two and $d$ satisfies the stated threshold. |
 
-## Coverage by proof step
+## Additional statements and proof steps
 
-A proved row refers to the indicated step. Several steps can share a paper label.
+| Location | Statement | Lean declarations |
+|---|---|---|
+| §1 | Hilbert coordinates and Schmidt rank | [`tensorCoordinates_invariant`](SimApprox/Hilbert.lean#L166), [`tensor_schmidt_iff`](SimApprox/Hilbert.lean#L192) |
+| §1 | Distances, singular values and the best approximation | [`rankDistance_attained`](SimApprox/Distance.lean#L60), [`rankDistance_lipschitz`](SimApprox/Distance.lean#L75), [`maxError_lipschitz`](SimApprox/Distance.lean#L97), [`best_approximation`](SimApprox/Singular/Best.lean#L17), [`cutError_singular_tail`](SimApprox/Singular/Best.lean#L33) |
+| §1 | Homogeneous and interpolated bounds | [`MetricClaim.homogeneous`](SimApprox/MetricClaim.lean#L103), [`MetricClaim.interpolate`](SimApprox/MetricClaim.lean#L126) |
+| §1 | The four-axis prefix obstruction | [`bellPairs_prefix_ranks`](SimApprox/Obstruction.lean#L38), [`bellPairs_cross`](SimApprox/Obstruction.lean#L90), [`bellPairs_jointError`](SimApprox/Obstruction.lean#L175) |
+| §3 | Sequential criterion and scale conventions | [`simultaneous_iff_sequential`](SimApprox/Scale/Reduction.lean#L136), [`scale_dichotomy`](SimApprox/Scale/Subseq.lean#L94), [`uniformSmall_iff_isLittleO_rpow`](SimApprox/Products/ScalePowers.lean#L44) |
+| §4, (5) | Projection, active rank and reference cut | [`project_cutwise`](SimApprox/Cut/Local.lean#L149), [`select_active_rank`](SimApprox/Extract/Gap.lean#L26), [`reference_cut`](SimApprox/Extract/Reference.lean#L56) |
+| §5, (6)–(7) | Primary components and normalization | [`merge_characters`](SimApprox/Algebra/Merge.lean#L48), [`uniform_normalization`](SimApprox/Algebra/SiteBounds.lean#L107), [`IsPrimarySystem.radical_pow_eq_bot`](SimApprox/Algebra/Radical.lean#L164) |
+| §7, (11) | Words and the two disjoint groups | [`words_span`](SimApprox/Core/Words.lean#L118), [`hasWordReadout_pivots`](SimApprox/Core/PivotReadout.lean#L106), [`two_sided_site_readout`](SimApprox/Core/SiteReadout.lean#L158) |
+| §7, (12) | Commutation alone allows rank at least five | [`CommutingExample.commuting`](SimApprox/Products/CommutingExample.lean#L43), [`CommutingExample.kernel_rank`](SimApprox/Products/CommutingExample.lean#L116), [`CommutingExample.siteCut_rank`](SimApprox/Products/CommutingExample.lean#L141) |
+| §7, (12) | Repair all polynomial constraints and recover the projections and characters | [`CoreTuple.repair_cuts`](SimApprox/Core/RepairCuts.lean#L28), [`primary_pair_separator`](SimApprox/Core/Recovered.lean#L24), [`PrimaryDecomposition.character_eval`](SimApprox/Core/Character.lean#L181) |
+| §7, (13) | One exact tensor, reconstruction error and return to the original field | [`exact_rank`](SimApprox/Core/ExactRank.lean#L211), [`reconstruct_after_repair`](SimApprox/Finish/RepairedProduct.lean#L61), [`finish_readout`](SimApprox/Finish/Readout.lean#L19), [`assemble_pivots`](SimApprox/Finish/Assemble.lean#L58), [`reference_claim`](SimApprox/Main.lean#L16) |
+| §8 | Rank one with separate singleton error budgets | [`simultaneous_rank_one`](SimApprox/RankOne.lean#L35), [`rank_one_real_complex`](SimApprox/RankOne.lean#L50) |
+| §S1 | Distinct measurements and the marked sampling list | [`distinct_test_list`](SimApprox/Supplement/Distinct.lean#L40) |
+| §S2 | Compress the dimensions by iterated intersections | [`testCondition.singleton_error`](SimApprox/Supplement/Intersection.lean#L104), [`testCondition.compress`](SimApprox/Supplement/Intersection.lean#L183) |
+| §S3 | Complexification and finite-dimensional strong subadditivity | [`spectralEntropy_complexify`](SimApprox/Entropy/Complexification.lean#L103), [`strong_subadditivity`](SimApprox/Entropy/Strong.lean#L84), [`cut_strong_subadditivity`](SimApprox/Entropy/Regroup.lean#L30) |
+| §S4 | Failure of the two separation conditions to suffice for higher ranks | [`FourAxis.ranks`](SimApprox/Supplement/Counterexample.lean#L131), [`FourAxis.rank_increment`](SimApprox/Supplement/Counterexample.lean#L174), [`rank_two_counterexample`](SimApprox/Supplement/Counterexample.lean#L189) |
 
-| ID | Paper | TeX label | Module or planned module | Status |
-|---|---|---|---|---|
-| B00 | 1 (2) | `eq:interface` | [SimApprox.Basic](SimApprox/Basic.lean) | definitions checked |
-| B01 | 1 (2) | `eq:interface` | [SimApprox.Endpoints](SimApprox/Endpoints.lean) | proved |
-| B02 | 1 (2) | `eq:interface` | [Reindex](SimApprox/Cut/Reindex.lean), [AxisMap](SimApprox/Cut/AxisMap.lean) | proved |
-| B03 | 3 (4) | `eq:scale` | [Subseq](SimApprox/Scale/Subseq.lean), [Bounds](SimApprox/Scale/Bounds.lean), [Uniform](SimApprox/Scale/Uniform.lean) | proved |
-| B04 | 2.1 | `lem:block` | [Contraction](SimApprox/Cut/Contraction.lean), [Uniform](SimApprox/Cut/Uniform.lean), [BlockCompression](SimApprox/Cut/BlockCompression.lean), [UniformBlock](SimApprox/Cut/UniformBlock.lean) | proved |
-| B05 | 2.2 | `prop:small` | [SmallSide](SimApprox/Cut/SmallSide.lean), [BlockStep](SimApprox/Cut/BlockStep.lean), [RankDrop](SimApprox/Cut/RankDrop.lean), [Compressed](SimApprox/Cut/Compressed.lean), [MoveBlock](SimApprox/Cut/MoveBlock.lean) | compressed estimate and recurrence proved |
-| B06 | 3.1 | `lem:lift` | [PseudoDiv](SimApprox/Poly/PseudoDiv.lean) | proved |
-| B07 | 3.1 | `lem:lift` | [OneRoot](SimApprox/Poly/OneRoot.lean) | proved |
-| B08 | 3.1 | `lem:lift` | [Minimal](SimApprox/Poly/Minimal.lean), [ScaleEval](SimApprox/Poly/ScaleEval.lean), [Lift](SimApprox/Poly/Lift.lean), [Complex](SimApprox/Poly/Complex.lean) | proved |
-| B09 | 4.1 (5) | `eq:ref` | [Projection](SimApprox/Cut/Projection.lean), [Local](SimApprox/Cut/Local.lean), [Gap](SimApprox/Extract/Gap.lean) | projections and rank selection proved |
-| B10 | 4.1 | `lem:slice` | `SimApprox.Extract.Slices` | open |
-| B11 | 4.2 | `lem:repeat` | `SimApprox.Extract.Groups` | open |
-| B12 | 5 (6) | `eq:primary` | [MatrixSystem](SimApprox/Poly/MatrixSystem.lean), [Triangular](SimApprox/Poly/Triangular.lean) | two corrections and grouping proved |
-| B13 | 5.1 | `lem:primary` | `SimApprox.Algebra.Primary` | open |
-| B14 | 5 (7) | `eq:norm` | `SimApprox.Algebra.Normalize` | open |
-| B15 | 6.1 | `lem:products` | `SimApprox.Products.Bound` | open |
-| B16 | 6.2 | `lem:project` | `SimApprox.Products.Project` | open |
-| B17 | 7.1 (11) | `eq:word` | [Words](SimApprox/Core/Words.lean) | proved |
-| B18 | 7.1 | `lem:sign` | [Signs](SimApprox/Core/Signs.lean) | sign estimate proved |
-| B19 | 7.2 | `lem:read` | [Readout](SimApprox/Core/Readout.lean) | partial readout estimates |
-| B20 | 7 (13) | `eq:final` | [ExactRank](SimApprox/Core/ExactRank.lean) | proved |
-| B21 | 7 (12) | `eq:core` | [Stability](SimApprox/Poly/Stability.lean), [Minors](SimApprox/Core/Minors.lean), [Repair](SimApprox/Core/Repair.lean), [Kernel](SimApprox/Core/Kernel.lean), [Real](SimApprox/Core/Real.lean) | finite rank constraints proved |
-| B22 | 7 (13) | `eq:final` | [Reduction](SimApprox/Scale/Reduction.lean), [RankOne](SimApprox/RankOne.lean) | sequential criterion and rank one proved |
-| B23 | 1.1 | `thm:main` | `Solution` | open |
-| C01 | 8.1 | `cor:local` | `SimApprox.Corollaries` | paper-only |
-| S01 | S1.2 | `lem:list` | `SimApprox.Supplement.List` | paper-only |
-| S02 | S2.1 | `lem:intersection` | `SimApprox.Supplement.Intersection` | paper-only |
-| S03 | S3.1 | `lem:entropy` | `SimApprox.Supplement.Entropy` | paper-only |
-| S04 | S1.1 | `thm:tests` | `SimApprox.Supplement.Tests` | paper-only |
-| S05 | S4.1 | `prop:lower` | `SimApprox.Supplement.Lower` | paper-only |
+## Verification
 
-The singular-value formula, the passage from abstract Hilbert spaces to coordinates, the corollary and the supplement remain outside the current proofs.
+The [audit](checks/Verify.lean) lists the definitions, theorem types and axiom dependencies. The proof library and [Solution](Solution.lean) use only `propext`, `Classical.choice` and `Quot.sound`. The [comparison configuration](comparator.json) selects just Theorem 1.1 in the form of (2), [`simultaneous_approximation`](Solution.lean#L6). The separate [Challenge](Challenge.lean) repeats the definitions and intentionally leaves that one statement as a placeholder. The proof library never imports the challenge.
+
+See the [build instructions](README.md#lean-development) and [project metadata](formalization.yaml).

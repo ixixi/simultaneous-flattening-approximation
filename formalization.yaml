@@ -1,0 +1,196 @@
+version: v0.4
+project:
+  name: Simultaneous Approximation by Tensors of Bounded Flattening Rank
+  description: >-
+    For each positive integer n, there are a real constant C > 0 and a positive
+    integer N with the following property over both the real and complex fields.
+    Let X be a unit tensor on d ≥ 2 nonzero finite-dimensional Hilbert spaces.
+    Suppose that for each bipartition there is a matrix of rank at most n within
+    Frobenius distance ε of the corresponding flattening. Then a single tensor
+    Y over the original field has rank at most n on every flattening and
+    satisfies ‖X − Y‖ ≤ C √d ε^(1/N). The constants are independent of d and
+    the local dimensions. The proof reduces to small cuts, extracts commuting
+    matrices along a subsequence and repairs finitely many polynomial equations.
+    The supplement constructs a list of O_n(log d) cuts, independent of the input
+    and the dimensions, that controls the maximum flattening error up to a
+    polynomial factor in d.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA, math.RA]
+  msc2020: [15A69, 41A46, 15A60]
+sources:
+  - title: Simultaneous Approximation by Tensors of Bounded Flattening Rank
+    authors: [Yuri Odagiri]
+    id: https://doi.org/10.5281/zenodo.25689785
+    type: paper
+    location: Theorem 1.1, equations (1) and (2), and Sections 2–8
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Preprint v1.1. The statement of Theorem 1.1 also appears in the
+      first version at https://doi.org/10.5281/zenodo.25686936.
+      This revision specifies the subsequence in Lemma 4.2 and gives
+      a declaration index for the proofs.
+  - title: Logarithmic Tests for Bounded Flattening Rank
+    authors: [Yuri Odagiri]
+    id: https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/paper/supplement.pdf
+    type: paper
+    location: Supplement, Sections S1–S4
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The same Zenodo deposit includes the supplement.
+  - title: Bounded-rank tensors are defined in bounded degree
+    authors: [Jan Draisma, Jochen Kuttler]
+    type: paper
+    id: https://arxiv.org/abs/1103.5336
+    location: Lemma 4.4
+    relationship: background
+    note: The subspace argument motivates the contraction step in Lemma 2.1.
+  - title: 'Inequalities for quantum entropy: a review with conditions for equality'
+    authors: [M. B. Ruskai]
+    type: paper
+    id: https://arxiv.org/abs/quant-ph/0205064
+    relationship: background
+    note: The supplement uses strong subadditivity. The development proves the finite tensor case.
+related_formalizations:
+  - id: https://github.com/ixixi/simultaneous-flattening-approximation/tree/7d51deb4365b76b971f21b7287b08380eed39e95
+    relationship: builds-on
+    note: This revision completes the partial Lean development of the first preprint.
+  - id: https://github.com/ixixi/tensor-flattening-tests
+    relationship: other
+    note: Earlier work on exact tests for rank two. Section S4 shows why its two separation conditions do not suffice at higher ranks.
+status:
+  scope: >-
+    The proof library covers the numbered results of both manuscripts and
+    the additional arguments and examples listed in FORMALIZATION.md.
+    Comparator checks Theorem 1.1 in its squared-error formulation (2).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SimApprox.simultaneous_approximation
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Lean 4.37.1, Lake, Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf, Comparator and con-ron.
+  notes: >-
+    Yuri Odagiri directed the project and supplied research materials.
+    AI generated most of the text. Codex agents developed the Lean proofs,
+    revised the mathematical arguments, prepared the manuscripts and checked
+    the correspondence between the paper and the Lean statements.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex (GPT-6)]
+  notes: >-
+    Separate agents reviewed the main manuscript, the supplement and the
+    correspondence of the statements to Lean. An independent check expanded
+    the two formulations of Theorem 1.1, Corollary 8.1 and Theorem S1.1.
+    The author checked and understood parts of the paper.
+fidelity:
+  divergences: >-
+    Orthonormal coordinates give arrays. The comparison uses the squared budget
+    η and conclusion (‖X − Y‖²)^N ≤ K d^N η. The proof of simultaneous_iff_metric
+    relates this to the distance formulation with C = K^(1/(2N)).
+    The intersection estimate first gives rank budget 4uv and then deduces
+    the printed 4uv² bound. The logarithmic list retains multiplicities for
+    sampling and can be reduced to distinct measurements.
+acknowledgements: Lean, Mathlib and their contributors.
+alignment:
+  namespace: SimApprox
+  statements:
+    - source: Theorem 1.1, equation (2)
+      lean: SimApprox.simultaneous_approximation
+      module: Solution
+      status: proved
+    - source: Theorem 1.1
+      lean: SimApprox.main_metric
+      module: SimApprox.Main
+      status: proved
+    - source: Theorem 1.1
+      lean: SimApprox.main_real_complex
+      module: SimApprox.Main
+      status: proved
+    - source: Lemma 2.1
+      lean: SimApprox.uniform_block
+      module: SimApprox.Cut.UniformBlock
+      status: proved
+    - source: Proposition 2.2
+      lean: SimApprox.small_sides_distance
+      module: SimApprox.Distance
+      status: proved
+    - source: Lemma 3.1
+      lean: SimApprox.lift_fixed_system
+      module: SimApprox.Poly.Lift
+      status: proved
+    - source: Lemma 3.1
+      lean: SimApprox.lift_complex_system
+      module: SimApprox.Poly.Complex
+      status: proved
+    - source: Lemma 4.1
+      lean: SimApprox.reference_slices_moorePenrose
+      module: SimApprox.Products.MoorePenrose
+      status: proved
+    - source: Lemma 4.2
+      lean: SimApprox.reference_repeated_spans
+      module: SimApprox.Extract.SliceGenerators
+      status: proved
+    - source: Lemma 5.1
+      lean: SimApprox.repair_primary
+      module: SimApprox.Algebra.Decomposition
+      status: proved
+    - source: Lemma 6.1
+      lean: SimApprox.Products.recomputed_products
+      module: SimApprox.Products.Recompute
+      status: proved
+    - source: Lemma 6.2
+      lean: SimApprox.Products.simultaneous_fitted
+      module: SimApprox.Products.Fitted
+      status: proved
+    - source: Lemma 7.1
+      lean: SimApprox.Products.joint_contraction
+      module: SimApprox.Products.JointBounds
+      status: proved
+    - source: Lemma 7.2
+      lean: SimApprox.normalized_joint_readout
+      module: SimApprox.Core.JointReadout
+      status: proved
+    - source: Corollary 8.1
+      lean: SimApprox.main_local
+      module: SimApprox.Main
+      status: proved
+    - source: Theorem S1.1
+      lean: SimApprox.main_tests
+      module: SimApprox.Main
+      status: proved
+    - source: Lemma S1.2
+      lean: SimApprox.test_list
+      module: SimApprox.Supplement.List
+      status: proved
+    - source: Lemma S2.1
+      lean: SimApprox.cap_intersection
+      module: SimApprox.Supplement.CapIntersection
+      status: proved
+    - source: Lemma S2.1
+      lean: SimApprox.intersection_linear
+      module: SimApprox.Supplement.CapIntersection
+      status: proved
+    - source: Lemma S3.1
+      lean: SimApprox.entropy_cover
+      module: SimApprox.Supplement.Entropy
+      status: proved
+    - source: Lemma S3.1
+      lean: SimApprox.finiteEntropy_upper
+      module: SimApprox.Supplement.Entropy
+      status: proved
+    - source: Proposition S4.1
+      lean: SimApprox.fixed_tests_lower
+      module: SimApprox.Supplement.Lower
+      status: proved

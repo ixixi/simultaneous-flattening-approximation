@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
 \usepackage{xcolor,booktabs}
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
@@ -35,7 +35,7 @@
 \clubpenalty=8000
 \widowpenalty=8000
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
-\date{Preprint \enspace$\cdot$\enspace 27 December 2026}
+\date{Preprint v1.1 \enspace$\cdot$\enspace 27 December 2026}
 \newcommand{\PaperTitle}{Simultaneous Approximation by Tensors of Bounded Flattening Rank}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{18}{22}\selectfont Simultaneous Approximation by Tensors\\of Bounded Flattening Rank}
@@ -70,7 +70,7 @@ For each integer $n\ge 1$ there exist $C_n>0$ and an integer $N_n\ge1$ such that
 For nonzero $X$ multiply the right side by $\norm X^{1-1/N_n}$ to remove the normalization. Zero has an exact solution. The theorem imposes no lower bound on a nonzero singular value. The constants are existential. In particular, we do not optimize the factor $\sqrt d$: interpolating with $\Delta_n\le1$ trades a smaller power of $d$ for a smaller exponent of the error.
 
 \smallhead{Quantifiers}
-An equivalent statement uses only integer powers. For each $n$ there are $K>0$ and $N\ge1$ such that for each unit $X$ and $\eta\ge0$,
+An equivalent statement uses only integer powers. For each integer $n\ge1$ there are a real $K>0$ and an integer $N\ge1$ such that over both fields, for each unit $X$ and $\eta\ge0$,
 \begin{equation}\label{eq:interface}
 \begin{aligned}
  &\bigl(\forall A\ \exists Z_A\in H_I:\ \rank (Z_A)_{[A]}\le n,\quad \norm{X-Z_A}^2\le\eta\bigr)\\
@@ -210,11 +210,12 @@ For equal-rank orthogonal projections the squared Frobenius distance is $2\norm{
  U^{ij}_{ab}\simeq U^{ij}_{00}M_{j,b}M_{i,a}
              \simeq U^{ij}_{00}M_{i,a}M_{j,b}.
 \]
-A good product contraction on this pair therefore gives $U^{ij}_{00}D$ up to negligible error, where $D$ is uniformly moderate as at most $n^2$ terms occur. Its least singular value is bounded below by a power. Since $\sigma_{\min}(AD)\le\norm D_{\op}\sigma_{\min}(A)$ for a square right factor (use $D^{-1}$ if nonsingular), $U^{ij}_{00}$ has a moderate left inverse. This proves the second assertion.
+Let $F$ be the matrix obtained by applying a good product contraction on this pair to $U$. Then $F\simeq U^{ij}_{00}D$ for a uniformly moderate $D$, since at most $n^2$ terms occur. Since $\sigma_{\min}(F)\ge c_n\sigma_{\min}(U)$, eventually $\sigma_{\min}(U^{ij}_{00}D)\ge c_n\sigma_{\min}(U)/2$ uniformly in the pair. Since $\sigma_{\min}(AD)\le\norm D_{\op}\sigma_{\min}(A)$ for a square right factor (use $D^{-1}$ if nonsingular), $U^{ij}_{00}$ has a moderate left inverse. This proves the second assertion.
 \end{proof}
 
+To read a word of length at most $r^2$ on either side of a cut in Section~\ref{sec:finish}, we reserve a disjoint group of sites for each letter on each side.
 \begin{lemma}[Repeated spans]\label{lem:repeat}
-Put $s=r^2$. There are $E_0\subseteq E\subseteq R$ with $|E|\le 2(r-1)+2s^3$, a list of $1\le k\le s$ moderate matrices $T_1,\ldots,T_k$, and $2s$ disjoint groups $J_b\subseteq G=R\setminus E$ of size at most $s$, possibly empty, with the following properties.
+Put $s=r^2$. After passing to a subsequence, there are $E_0\subseteq E\subseteq R$ with $|E|\le 2(r-1)+2s^3$, a list of $1\le k\le s$ moderate matrices $T_1,\ldots,T_k$, and $2s$ disjoint groups $J_b\subseteq G=R\setminus E$ of size at most $s$, possibly empty, with the following properties.
 \begin{enumerate}
 \item For $i\in G$ and $a\ne0$, $M_{i,a}\simeq\sum_\ell c_{i,a,\ell}T_\ell$.
 \item For every $b$, each $T_\ell$ is a linear combination, up to negligible error, of $I_r$ and the matrices from $J_b$.
@@ -223,9 +224,11 @@ Put $s=r^2$. There are $E_0\subseteq E\subseteq R$ with $|E|\le 2(r-1)+2s^3$, a 
 All coefficients are uniformly moderate over the original field.
 \end{lemma}
 \begin{proof}
-Vectorize the available matrices as columns of height $s$, always including a permanent copy of $I_r$. For each size, take the largest absolute minor, using zero if no minor of that size exists. Apply the dichotomy to these maxima and choose the largest size $k$ whose maximum is bounded below by a power. It exists because of the identity. Select $k$ columns and $k$ rows attaining that bound. Every available column is approximated by its interpolation on the selected rows. The coefficients are moderate by the cofactor formula. Each remaining coordinate error times the chosen determinant is, up to sign, a bordered $(k+1)$-minor, hence negligible. If $k=s$ interpolation is exact.
+Start with $E=E_0$. Vectorize the available matrices outside $E$ as columns of height $s$, adjoining $I_r$ with empty support. The support of a minor is the set of sites supplying its columns. Descend from $k=s$, keeping all $(k+1)$-minors uniformly negligible (vacuously at the start).
 
-Discard the axes of the selected columns temporarily, retaining the permanent identity. Repeat on the remaining columns. The size $k$ cannot increase. As long as it stays the same, each selected group spans the entire list at the start of that stage up to negligible error: its pivot minor has a power lower bound and all larger minors of that original list are negligible. If the size drops, move the axes already removed at that stage to $E$ and start a new stage with the smaller size. After at most $s-1$ drops we obtain $2s$ consecutive groups of the same size. Restore their axes to the available set $G$. Fewer than $2s$ groups of at most $s$ axes were lost per drop. Selecting the first group's columns as $T_\ell$ gives the two span assertions. Represent one member of a commutator using the second group. Lemma~\ref{lem:slice} applies to every cross-group pair, and the permanent identity commutes with everything.
+If for some fixed $a\ge0$ infinitely many terms admit $2s$ minors of size $k$ with pairwise disjoint supports and absolute values at least $\rho_j^a$, pass to those terms and stop. Otherwise, for the $b$th term of a subsequence choose $j$ so large that no such family exists at threshold $\rho_j^b$. Take a maximal family at this threshold and add its supports to $E$. This costs at most $(2s-1)k$ sites and makes all remaining $k$-minors uniformly negligible. Decrease $k$ by one. At $k=1$ the same entry of $I_r$ can be used $2s$ times since its support is empty. Thus the procedure stops and adds at most $2s^3$ sites.
+
+Take the final supports as $J_b$. For each selected minor interpolate any available column on its pivot rows. The cofactor formula gives moderate coefficients. Each residual entry times the pivot determinant is, up to sign, a bordered $(k+1)$-minor, hence negligible. For $k=s$ interpolation is exact. The first group's columns therefore serve as $T_\ell$. Expand one member of each commutator in the second group and apply Lemma~\ref{lem:slice} across the disjoint supports.
 \end{proof}
 
 \section{A normalized commutative algebra}\label{sec:algebra}
@@ -256,7 +259,7 @@ It is moderate and has diagonal one in group $h$, zero elsewhere. Choose a fixed
 On the range of $P_h$ each $T_\ell$ is $\lambda_{h\ell}$ times identity plus a nilpotent. On any other range at least one of the differences is invertible. Thus the ranges are precisely the joint generalized eigenspaces, permuted by conjugation for real generators. The projections along their direct sum have the same symmetry. Pass to a subsequence fixing the permutation.
 \end{proof}
 
-For $i\in G$ retain $M_{i,0}=I_r$ and replace $M_{i,a}$ for $a\ne0$ by $\sum_\ell c_{i,a,\ell}T_\ell$. The change is uniformly negligible. The slice relation still holds and all these matrices now commute. Set
+For $i\in G$ retain $M_{i,0}=I_r$ and replace $M_{i,a}$ for $a\ne0$ by $\sum_\ell c_{i,a,\ell}T_\ell$. The change is uniformly negligible. The slice relation still holds and all these matrices now commute. To control products of arbitrary length, normalize the scalar part on each primary component. Set
 \begin{equation}\label{eq:norm}
 \begin{aligned}
  m_{i,h}&=(\chi_h(M_{i,a}))_a,\quad s_{i,h}=\norm{m_{i,h}}_2\ge1,
@@ -305,7 +308,7 @@ For an array of row vectors $V$ with only site $i$ displayed, put
  (\mathcal P_i V)_a=
  \sum_h\left(\sum_b\overline{w_{i,h,b}}V_b\right)J_{i,h}^{-1}B_{i,a}P_h .
 \end{equation}
-If $V_b=V_0M_{i,b}$ then the inner sum times $P_h$ equals $s_{i,h} V_0 J_{i,h}$. Thus $\mathcal P_i$ fixes such arrays. Its norm is moderate and Lemma~\ref{lem:slice} gives $\mathcal P_i U\simeq U$ uniformly. The operators commute as they act on separate physical sites and multiply on the right by commuting matrices.
+If $V_b=V_0M_{i,b}$ then the inner sum times $P_h$ equals $s_{i,h} V_0 J_{i,h}$. Thus $\mathcal P_i$ fixes such arrays. Its operator norm on the full Frobenius space equals that of its local action, since it acts as the identity on the other sites. The local norm is moderate, so Lemma~\ref{lem:slice} gives $\mathcal P_i U\simeq U$ uniformly. The operators commute as they act on separate physical sites and multiply on the right by commuting matrices.
 
 In a product of these operators over $D$, mixed components vanish. For each $h$, contract the sites in $D$ against the unit tensor $\bigotimes_{i\in D}w_{i,h}$, multiply on the right by $\prod_{i\in D}J_{i,h}^{-1}$ and restore the indices by right multiplication by $\B_D(a_D)P_h$. For the restoration step, let $b$ index the remaining sites and $V_b$ be the rows after contraction and multiplication by the inverses. Then
 \[
@@ -334,7 +337,7 @@ Put $G_1=\bigcup_{b=1}^s J_b$, $G_2=\bigcup_{b=s+1}^{2s} J_b$, $G_0=G\setminus(G
 \begin{equation}\label{eq:word}
  f_w^{(j)}(\B_{G_j})\simeq D_{(j)}T_w .
 \end{equation}
-Indeed, taking index zero throughout one group gives the product of its $D_i$. Changing just one index to $a$ multiplies this by $M_{i,a}$. The second assertion of Lemma~\ref{lem:repeat} reads one generator by a linear combination. Assign successive letters to distinct groups, using zeros elsewhere. For $J_b=\varnothing$ the same lemma gives $T_\ell\simeq cI_r$ for a moderate scalar $c$. There are at most $s$ letters.
+Indeed, taking index zero throughout one group gives the product of its $D_i$. Changing just one index to $a$ multiplies this by $M_{i,a}$. The second assertion of Lemma~\ref{lem:repeat} reads one generator by a linear combination. This remains valid after the negligible changes to the matrices, since each sum has bounded length and moderate coefficients. Assign successive letters to distinct groups, using zeros elsewhere. For $J_b=\varnothing$ the same lemma gives $T_\ell\simeq cI_r$ for a moderate scalar $c$. There are at most $s$ letters.
 
 \begin{lemma}[A joint contraction]\label{lem:sign}
 There exists a norm-one linear functional $f$ over $\FF$ on $H_{G_0}$ such that $Z=f(\B_{G_0})\in\D$ is invertible with moderate inverse.
@@ -362,7 +365,7 @@ Start with the $S\cup G_1$ cut of $X^\circ$. On the row side apply the map with 
 There are only boundedly many entries, even if $G_0$ grows.
 \end{proof}
 
-\smallhead{Why commutation is insufficient}
+\smallhead{Why commutation is insufficient}\label{par:commuting}
 Take $r=4$ and the algebra spanned by $I_4$ and the matrix units $E_{13}, E_{14}, E_{23}, E_{24}$. Products of any two of the four units vanish. Take $P$ and $E$ each to be a single four-dimensional axis, $L=C^\natural=I_4$. For $S=P\cup E$, columns of \eqref{eq:core} restricted to the empty row word include the vectorizations of five independent matrices. The rank exceeds four. These five directions can also be read from actual sites using the choices $(I_4,E_{13},E_{14})$ and $(I_4,E_{23},E_{24})$ on two sites on each side. This is the reason for imposing the minors below.
 
 \subsection{Exact repair}
@@ -374,7 +377,7 @@ Impose pairwise commutation of the generators, \eqref{eq:primary}, and the vanis
 
 The initial data are moderate, and Lemma~\ref{lem:read} gives negligible residuals for the minors by polynomial expansion around rank-$r$ or lower matrices. Use Lemma~\ref{lem:lift} to obtain an exact tuple on a subsequence. Denote corrected quantities by hats. All changes are negligible. Distinct diagonal vectors remain separated by powers and the idempotents remain nonzero since a nonzero idempotent has operator norm at least one.
 
-The corrected $\widehat P_h$ belong to the complex span of the corrected algebra $\widehat\D$. Use the interpolation polynomial from Lemma~\ref{lem:primary} with the corrected data. On each image of $\widehat P_g$ the corresponding $\widehat Q_h$ differs from $\mathbf 1_{h=g}I$ by an element whose $r$th power is zero by \eqref{eq:primary}. Thus $p(\widehat Q_h)$ has exactly the prescribed action on the direct sum. On the image of $\widehat P_g$, any polynomial $q(\widehat T)$ differs from $q(\widehat\lambda_g)I$ by a nilpotent, again by \eqref{eq:primary}. If $q(\widehat T)=0$, this forces $q(\widehat\lambda_g)=0$ since the image is nonzero. Thus evaluation at $\widehat\lambda_g$ is independent of the polynomial representation. No conditioning of a new triangularization is needed.
+To recover $\widehat P_h$ in the complex span of $\widehat\D$, choose for each $g\ne h$ an index $\ell$ separating $\widehat\lambda_h$ and $\widehat\lambda_g$. By B\'ezout there is a polynomial congruent to $1$ modulo $(z-\widehat\lambda_{h,\ell})^r$ and to $0$ modulo $(z-\widehat\lambda_{g,\ell})^r$. Evaluated at $\widehat T_\ell$, it fixes the image of $\widehat P_h$ and kills that of $\widehat P_g$ by \eqref{eq:primary}. The product over $g\ne h$ is therefore $\widehat P_h$. On each nonzero image of $\widehat P_g$, $q(\widehat T)-q(\widehat\lambda_g)I$ is nilpotent by the mixed products in \eqref{eq:primary}. Hence $q(\widehat T)=0$ implies $q(\widehat\lambda_g)=0$, so evaluation is well defined.
 
 Keep $M_{i,0}=I_r$. For $a\ne0$ use the original coefficients $c_{i,a,\ell}$ with the corrected generators. Recompute \eqref{eq:norm}, keeping $f$ fixed. Lemma~\ref{lem:products} gives
 \[
@@ -420,7 +423,18 @@ For $n=1$ one can take $K=N=1$ in \eqref{eq:interface}. In fact, suppose only th
 \]
 Starting with $V=X$ and applying each projection once gives squared error at most $\sum_i\eta_i$. The result lies in a tensor product of spaces of dimension at most one, hence satisfies every cut simultaneously.
 
-\paragraph{Formalization.} The Lean~4 development uses arrays and squared Frobenius errors. It proves the rank-one case for all formats and the equivalence of \eqref{eq:interface} to the sequential criterion of Section~\ref{sec:lift}, with common constants for both fields. It also proves Lemmas~\ref{lem:block} and~\ref{lem:lift}, the sign estimate in Lemma~\ref{lem:sign}, and the passage from the ranks in \eqref{eq:core} to all cuts of \eqref{eq:final} under the stated algebraic hypotheses. The construction of simultaneous approximants for general sequences remains to be formalized.
+\smallhead{Lean 4 proofs}
+The table lists the main declarations in the \texttt{SimApprox} namespace. Equation~\eqref{eq:interface} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L41}{\texttt{main\_real\_complex}}. Its equivalence to \eqref{eq:main} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/MetricClaim.lean#L53}{\texttt{simultaneous\_iff\_metric}}. See the \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/FORMALIZATION.md}{proof index} for intermediate steps.
+\par\smallskip
+{\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
+\ref{thm:main} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L47}{\texttt{main\_metric}} & \ref{lem:primary} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Algebra/Decomposition.lean#L39}{\texttt{repair\_primary}} \\
+\ref{lem:block} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Cut/UniformBlock.lean#L148}{\texttt{uniform\_block}} & \ref{lem:products} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/Recompute.lean#L101}{\texttt{Products.recomputed\_products}} \\
+\ref{prop:small} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Distance.lean#L164}{\texttt{small\_sides\_distance}} & \ref{lem:project} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/Fitted.lean#L20}{\texttt{Products.simultaneous\_fitted}} \\
+\ref{lem:lift} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Poly/Lift.lean#L146}{\texttt{lift\_fixed\_system}} & \ref{lem:sign} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/JointBounds.lean#L110}{\texttt{Products.joint\_contraction}} \\
+\ref{lem:slice} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/MoorePenrose.lean#L121}{\texttt{reference\_slices\_moorePenrose}} & \ref{lem:read} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Core/JointReadout.lean#L91}{\texttt{normalized\_joint\_readout}} \\
+\ref{lem:repeat} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Extract/SliceGenerators.lean#L65}{\texttt{reference\_repeated\_spans}} & \ref{cor:local} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L52}{\texttt{main\_local}} \\
+\end{tabular*}\par}
 
 \smallhead{Acknowledgement}
 AI tools assisted with proof exploration, mathematical checks, drafting and formalization.
