@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\smallhead}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{1.6em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 27 December 2026}
+\newcommand{\PaperTitle}{Simultaneous Approximation by Tensors of Bounded Flattening Rank}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{18}{22}\selectfont Simultaneous Approximation by Tensors\\of Bounded Flattening Rank}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Suppose that every bipartite flattening of a unit tensor admits a matrix approximation of rank at most $n$ with Frobenius error at most $\eps$. How close is a single tensor meeting all the rank constraints? We prove a bound $C_n\sqrt d\,\eps^{1/N_n}$ for the distance to such a tensor, where $d$ is the number of factors. The positive constant $C_n$ and positive integer $N_n$ depend only on $n$. The approximant is over the original field, real or complex. We first reduce the largest matrix error to cuts with at most $n$ factors on one side, with a polynomial loss in $d$. For sequences with rapidly decaying cut errors, we describe all but a bounded number of factors by commuting matrices of bounded size. A normalization controls products of arbitrary length. Two disjoint sets of factors then allow the remaining rank constraints to be expressed by a fixed polynomial system.
+\end{abstract}
+
+\section{The simultaneous approximation problem}
+Let $I=[d]$, $d\ge 2$, and let $H_i$ be nonzero finite-dimensional Hilbert spaces over $\FF=\RR$ or $\CC$. Write $H_A=\bigotimes_{i\in A}H_i$ with $H_\varnothing=\FF$. Fix orthonormal bases. For $X\in H_I$, write $X_{[A]}$ for the matrix with row indices in $A$ and column indices in $I\setminus A$. We include the two trivial cuts. All array norms are Frobenius norms unless marked $\op$. Put
+\[
+ E_k(A;X)=\min_{\rank M\le k}\norm{X_{[A]}-M}
+ =\left(\sum_{a>k}\sigma_a(X_{[A]})^2\right)^{1/2},
+ \qquad \Gamma_k(X)=\max_{A\subseteq I} E_k(A;X).
+\]
+Singular values are listed in decreasing order and padded with zeros. Set
+\[
+ \V_k=\{Y\in H_I:\ \rank Y_{[A]}\le k\ \text{for all }A\subseteq I\},
+ \qquad \Delta_k(X)=\dist(X,\V_k).
+\]
+The minors show that $\V_k$ is closed. In finite dimensions the distance is attained. Clearly $\Gamma_k\le\Delta_k$. Each error is 1-Lipschitz by the triangle inequality.
+
+\begin{theorem}[Simultaneous approximation]\label{thm:main}
+For each integer $n\ge 1$ there exist $C_n>0$ and an integer $N_n\ge1$ such that, simultaneously for both fields and all the spaces above,
+\begin{equation}\label{eq:main}
+ \norm X=1\quad\Longrightarrow\quad
+ \boxed{\ \Delta_n(X)\le C_n\sqrt d\,\Gamma_n(X)^{1/N_n}.\ }
+\end{equation}
+\end{theorem}
+For nonzero $X$ multiply the right side by $\norm X^{1-1/N_n}$ to remove the normalization. Zero has an exact solution. The theorem imposes no lower bound on a nonzero singular value. The constants are existential. In particular, we do not optimize the factor $\sqrt d$: interpolating with $\Delta_n\le1$ trades a smaller power of $d$ for a smaller exponent of the error.
+
+\smallhead{Quantifiers}
+An equivalent statement uses only integer powers. For each $n$ there are $K>0$ and $N\ge1$ such that for each unit $X$ and $\eta\ge0$,
+\begin{equation}\label{eq:interface}
+\begin{aligned}
+ &\bigl(\forall A\ \exists Z_A\in H_I:\ \rank (Z_A)_{[A]}\le n,\quad \norm{X-Z_A}^2\le\eta\bigr)\\
+ &\quad\Longrightarrow
+ \exists Y\in H_I:\ \bigl(\forall A,\ \rank Y_{[A]}\le n\bigr),\quad
+       (\norm{X-Y}^2)^N\le K d^N\eta .
+\end{aligned}
+\end{equation}
+Reshaping is a bijection of coordinates and preserves the sum of squared absolute values. Thus each best rank-at-most-$n$ matrix approximation can be reshaped into a witness $Z_A$. Taking $\eta=\Gamma_n(X)^2$ in \eqref{eq:interface} gives \eqref{eq:main} with $C_n=K^{1/(2N)}$ and $N_n=N$. Conversely, the hypothesis in \eqref{eq:interface} implies $\Gamma_n(X)^2\le\eta$. Choose a nearest $Y\in\V_n$ in \eqref{eq:main} and raise the bound to the power $2N_n$ to obtain \eqref{eq:interface} with $K=C_n^{2N_n}$. The single $Y$ need not have unit norm.
+
+\smallhead{An obstruction}
+Checking a few nested cuts alone can miss a rank obstruction. With four binary axes, put Bell pairs $|00\rangle+|11\rangle$ on axes $1,2$ and $3,4$ and normalize their product. The three successive prefix ranks are $2,1,2$. The $13\mid24$ matrix is half the identity, giving $\Delta_2\ge1/\sqrt 2$. The present target uses all bipartitions. It makes no assertion on ordinary tensor rank or border rank.
+
+\smallhead{Context}
+For a pure quantum state, the rank of $X_{[A]}$ is the Schmidt rank across $A\mid A^c$. Membership in $\V_n$ bounds this rank by $n$ for every bipartition.
+
+Tensor-train approximation \cite{oseledets} uses a chain of cuts. Tests for tree tensor networks \cite{lovitz} also use compatible cuts. Crossing cuts prevent a direct truncation argument here. The exact rank-two problem in \cite{odagiri} asks which subfamilies force all the rank conditions. The supplement \emph{Logarithmic Tests for Bounded Flattening Rank} shows how a fixed list of $O_n(\log d)$ cuts controls $\Gamma_n$. The subspace argument below is inspired by Draisma and Kuttler \cite[Lemma 4.4]{dk}. Their bounded-degree theorem concerns border rank. A fixed-format distance bound would also follow from semialgebraic inequalities \cite{basu}. The difficulty is to keep the exponent independent of the format.
+
+\smallhead{Proof outline}
+Section~\ref{sec:small} gives a polynomial reduction to small cuts. We then reduce the problem to sequences whose cut errors are smaller than every fixed power of a scale tending to zero. Section~\ref{sec:lift} shows how to solve fixed polynomial systems at this scale. We construct a well-conditioned span of slices and extract recurring generators in Section~\ref{sec:slices}. Sections~\ref{sec:algebra} and~\ref{sec:products} control an unbounded number of factors. Section~\ref{sec:finish} encodes all remaining cuts by bounded matrices and constructs a single exact solution.
+
+\section{Small cuts and injective contractions}\label{sec:small}
+A product contraction on $B$ applies one norm-one linear functional to each factor in $B$, leaving the other factors unchanged.
+
+\begin{lemma}[Disjoint blocks]\label{lem:block}
+Let $W\subset H_I$ have dimension $q\ge1$. Given $q$ pairwise disjoint nonempty blocks of axes, some block admits a product contraction injective on $W$. If block sizes and the dimensions on the designated axes are bounded, the least singular value on $W$ can be bounded below by a positive constant depending only on these bounds and $q$.
+\end{lemma}
+\begin{proof}
+Represent a basis of $W$ by $q$ columns, with rows indexed by multi-indices. Give each row a distinct nonnegative integer weight which is the sum of weights of its individual coordinates, for instance by mixed radix notation. Choose $q$ independent rows $D$ of largest total weight. The maximizing set is unique. Indeed, between two distinct maximizing bases take the heaviest row of their symmetric difference, say from the first. Its expansion in the second uses a row outside the first, which can be replaced by the heavier row.
+
+For some block $B$, projection of $D$ onto the indices outside $B$ is injective. Otherwise, for every block join two distinct rows agreeing off that block. These $q$ edges on $q$ vertices are distinct. A cycle is impossible: a coordinate changed on one edge cannot change on any other edge of the cycle, since the blocks are disjoint.
+
+For each $i\in B$ contract with the functional whose coordinate at $a$ is $t^{w_i(a)}$, where $w_i$ gives the individual weights. Consider the determinant on the $q$ projected rows. By multilinearity each summand is a row minor times a power of $t$. Its exponent is the total chosen weight less the fixed outside weight. Among nonzero minors the unique highest exponent comes from $D$, and its assignment to the projected rows is unique by injectivity. This polynomial is nonzero. Some positive real $t$ works over either field, and we normalize the functionals.
+
+For uniformity, let $M$ be the product of the designated dimensions. Slicing $q$ basis vectors on the designated axes uses at most $qM$ dimensions on the remaining joint space. Compress these isometrically and pad with zeros. On orthonormal $q$-frames in this fixed space the maximum, over blocks and unit product functionals, of the least singular value is continuous by compactness. It is positive everywhere. Take its minimum, then the minimum over the finitely many formats and both fields.
+\end{proof}
+
+\begin{proposition}[Small sides]\label{prop:small}
+For fixed $k\ge1$ there are $c_k,a_k>0$ depending only on $k$ such that
+\begin{equation}\label{eq:small}
+\Gamma_k(X)\le c_k d^{a_k}\max_{|A|\le k} E_k(A;X).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $M_b=\max_{|A|\le b} E_k(A;X)$. If $|S|=s>k$, divide $S$ as evenly as possible into $k+1$ blocks. Put $b=s-\lfloor s/(k+1)\rfloor$. Each block and the union of the other blocks have size at most $b$. Project each block onto its first at most $k$ left singular directions for its cut. The projections commute, and the squared joint error is at most the sum of the squared individual errors (simultaneously diagonalize the projections). The resulting tensor $Z$ satisfies
+\[
+ \norm{X-Z}\le\sqrt{k+1}\, M_b,\qquad
+ \rank Z_{[S]}\le k^{k+1}.
+\]
+If $\sigma=\sigma_{k+1}(Z_{[S]})>0$, apply Lemma~\ref{lem:block} to the first $k+1$ left singular directions, treating each compressed block as one factor. A contraction of one block $B$ preserves the $(k+1)$st singular value up to a factor $c>0$ depending only on $k$: restrict the input to the first $k+1$ right singular directions. For the cut with rows $S\setminus B$, all the projections and this contraction act on the two sides separately with operator norms at most one. Hence $c\sigma\le M_b$. Including the zero case,
+\[
+ E_k(S;X)\le(\sqrt{k+1}+k^{(k+1)/2}/c) M_b.
+\]
+This controls $M_s$ as well, since $s-\lfloor s/(k+1)\rfloor$ is nondecreasing. At each step $b\le(1-1/(2(k+1)))s$. Only $O_k(\log(2d))$ steps are needed.
+\end{proof}
+
+\section{A sequential criterion and polynomial lifting}\label{sec:lift}
+Let $\rho_j>0$ tend to zero. We call a quantity \emph{moderate} if its norm is eventually at most $\rho_j^{-a}$ for some integer $a\ge0$. We call it \emph{negligible} if for each integer $b\ge0$ its norm is eventually at most $\rho_j^b$. Taking one extra power gives the equivalent little-$o$ condition for every fixed positive real exponent. Write $U\simeq V$ for negligible difference. For varying families the bounds are uniform. Entire arrays are measured in Frobenius norm even when their size grows exponentially.
+
+\smallhead{A sequential criterion}\label{par:sequential}
+For fixed $n$, \eqref{eq:interface} with constants common to both fields is equivalent to the following assertion for each field separately. For every such scale and sequence of unit tensors $X_j$ with moderate $d_j$ and negligible $\Gamma_n(X_j)$, there is a subsequence on which one can choose $Y_j\in\V_n$ with $X_j\simeq Y_j$.
+
+In coordinates we can equivalently assume negligible nonnegative budgets $\eta_j$ with a witness for every cut as in \eqref{eq:interface}. Indeed, one may take $\eta_j=\Gamma_n(X_j)^2$, and any such budget bounds $\Gamma_n(X_j)^2$ from above. Passing between a nonnegative quantity and its square preserves negligibility.
+
+Given \eqref{eq:interface}, the upper bound $K d_j^N\eta_j$ is negligible. Taking the fixed $N$th root gives negligible squared error on the entire sequence. Conversely, for a given field we claim that some integer $k\ge2$ works in the implication
+\[
+  0<t\le1/k,\quad dt\le1,\quad \Gamma_n(X)^2\le t^k
+    \quad\Longrightarrow\quad \Delta_n(X)^2\le t
+\]
+for all unit tensors. If every $k$ failed, take a counterexample with $k=j+2$ and set $\rho_j=t$. Then
+\begin{equation}\label{eq:scale}
+ 0<\rho_j\le 1/(j+2),\quad d_j\rho_j\le1,\quad
+ \Gamma_n(X_j)^2\le\rho_j^{j+2},\quad \Delta_n(X_j)^2>\rho_j .
+\end{equation}
+The third inequality makes $\Gamma_n(X_j)$ negligible. The last inequality contradicts the sequential assertion even on a subsequence.
+
+Increasing $k$ preserves the implication, so take the larger of the two integers. For $\eta>0$ put $t=\eta^{1/k}$. If $t\le1/k$ and $dt\le1$, we obtain squared error at most $t$. Otherwise $kdt\ge1$ and $Y=0$ suffices. In both cases \eqref{eq:interface} holds with $N=k$ and $K=k^k$. At $\eta=0$ use $Y=X$.
+
+\smallhead{Subsequence conventions}
+We prove the sequential assertion, suppressing $j$ but keeping its original value on subsequences. Multiplication by a moderate quantity preserves negligibility. A sum of uniformly negligible terms remains negligible if the number of terms is moderate. This restriction on the count is unnecessary for the maximum. A nonnegative quantity is \emph{bounded below by a power} if it is eventually at least $\rho^a$ for some fixed integer $a\ge0$. If a quantity is not negligible, such a lower bound for its norm holds along a subsequence. Conversely, if no eventual power lower bound holds, choose increasing indices with the norm below successively higher powers to obtain a negligible subsequence. For fixed $n$ only finitely many successive selections will be needed.
+
+\begin{lemma}[Lifting fixed equations]\label{lem:lift}
+Let a moderate tuple of fixed length satisfy a fixed finite list of real polynomial equations up to negligible residuals. On a subsequence there are exact solutions negligibly close to it. Complex coordinates and conjugation are allowed by separating real and imaginary parts.
+\end{lemma}
+\begin{proof}
+Induct on the number of real coordinates. With none, the residuals are constants, hence zero. Write the tuple as $(u,z)$ with $z$ real. Among all fixed nonzero polynomials $P(u,Z)$ for which, on some subsequence, $P(u,z)$ is negligible and the absolute value of its leading $Z$-coefficient has a power lower bound, choose one of least $Z$-degree $h$ if any exists. This minimization includes all further subsequences.
+
+If none exists, every coefficient in $Z$ of every requested equation is negligible at $u$. Otherwise truncate above the highest non-negligible coefficient. The discarded terms evaluate negligibly since $z$ is moderate, and on a further subsequence the new leading coefficient has a power lower bound in absolute value. This gives the excluded polynomial. Correct the finitely many coefficients by induction and leave $z$ unchanged.
+
+In the other case $h\ge1$. Restrict to a witnessing subsequence and denote the leading coefficient by $A$. The absolute value of $P_Z(u,z)$ has an eventual power lower bound. Otherwise the derivative is negligible on a further subsequence, contradicting minimality since its leading coefficient is $hA$. For each requested polynomial $Q$, pseudo-division gives a fixed identity
+\[
+ A^b Q=UP+R,\qquad R=0\ \text{or}\ \deg_Z R<h.
+\]
+Simply multiply by $A$ and cancel the leading term repeatedly. Thus $R(u,z)$ is negligible. All its coefficients evaluated at $u$ are negligible by the same truncation argument and minimality. Correct these coefficients simultaneously by induction, obtaining $u'\simeq u$ with all remainders identically zero in $Z$. Then $A(u')$ stays nonzero.
+
+Set $p(Z)=P(u',Z)$, $c=p(z)$ and $b=p'(z)$. The value $c$ is negligible, and $\abs b$ still has a power lower bound. On the tail take the negligible step $s=-2c/b$. Expanding in $s$ gives
+\[
+ p(z+s)=c+sb+s^2R=-c\bigl(1-4cR/b^2\bigr).
+\]
+Here $R$ is moderate because it is a fixed polynomial in $u',z,s$. Thus $4cR/b^2$ tends to zero. The endpoint values have opposite signs or $c=0$, so the intermediate value theorem gives a root $z'$ between $z$ and $z+s$. We have $z'\simeq z$. Since $A(u')\ne0$, pseudo-division gives all the requested equations at $(u',z')$.
+\end{proof}
+
+\section{Slices and repeated generators}\label{sec:slices}
+\subsection{A reference cut}
+Project every factor onto its leading at most $n$ singular directions. The error is at most $\sqrt d\,\Gamma_n(X)$ by the commuting projection bound, and every cut error can only decrease. Use isometries and zero padding to make each factor of dimension $n$. At the end, project onto the embedded spaces and undo the isometries. These local operations preserve rank upper bounds and do not increase the error to the projected input.
+
+For the resulting tensor, still denoted by $X$, $\norm X=1+o(1)$. Apply the dichotomy to $\Gamma_0,\ldots,\Gamma_n$. There is $1\le r\le n$ such that $\Gamma_r$ is negligible and $\Gamma_{r-1}$ has a power lower bound. If $r>1$, Proposition~\ref{prop:small} with $k=r-1$ supplies $P$, $|P|\le r-1$, with $E_{r-1}(P;X)$ bounded below by a power. So is $\sigma_r(X_{[P]})$, since $E_{r-1}^2=\sigma_r^2+E_r^2$. For $r=1$ take $P=\varnothing$. Write $R=I\setminus P$. Truncate the $R$ cut to rank $r$, again changing $X$ negligibly. We obtain
+\begin{equation}\label{eq:ref}
+ X_{[R]}=U L^{\trp},\qquad L^*L=I_r,\qquad
+ \sigma_{\min}(U)\ge\rho^a,\qquad \norm U\le2,\qquad \Gamma_r(X)\simeq0 .
+\end{equation}
+Here $U$ has $r$ columns in $H_R$ and $L$ has $r$ columns in $H_P$. Absorb conjugation of the right singular vectors into $L$. Products of coefficients use ordinary transpose.
+
+\subsection{A uniform slice relation}
+Let $W=\im U$. Call a set of one or two axes in $R$ bad if no unit product contraction on it has least singular value at least $c_n$ on $W$. Choose $c_n>0$ by Lemma~\ref{lem:block} uniformly for $q=r\le n$ and these sizes. There are no $r$ disjoint bad sets. The union $E_0$ of a maximal disjoint subfamily has size at most $2(r-1)$ and meets every bad set.
+
+For $i\in R\setminus E_0$, choose an orthonormal basis whose zeroth coordinate functional is a good contraction. Fixing the coordinate on axis $i$ at $a$ gives the $n^{|R|-1}\times r$ slice $U^i_a$ of $U$. We have $\sigma_{\min}(U^i_0)\ge c_n\sigma_{\min}(U)$. Put
+\[
+ M_{i,a}=(U^i_0)^\dagger U^i_a,\qquad M_{i,0}=I_r ,
+\]
+where the dagger denotes the Moore--Penrose inverse. These matrices are uniformly moderate.
+\begin{lemma}[Slices]\label{lem:slice}
+Uniformly over the indicated axes and coordinates,
+\[
+ U^i_a\simeq U^i_0M_{i,a},\qquad
+ [M_{i,a},M_{j,b}]\simeq0\quad(i\ne j).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:ref}, up to column order the $R\setminus\{i\}$ flattening is $[U^i_0\ \cdots\ U^i_{n-1}](I_n\otimes L^{\trp})$. The right factor has orthonormal rows, so the concatenation has the same nonzero singular values as the flattening. For the leading rank-$r$ left projection $\Pi$ we have $(1-\Pi)U^i_a\simeq0$. Let $\Pi_0$ project onto $\im U^i_0$. Then
+\[
+ \norm{(1-\Pi)\Pi_0}_{\op}
+ \le\norm{(1-\Pi)U^i_0}\norm{(U^i_0)^\dagger}_{\op}\simeq0.
+\]
+For equal-rank orthogonal projections the squared Frobenius distance is $2\norm{(1-\Pi)\Pi_0}^2$, by taking traces. This proves the first assertion. Slicing in both orders now gives
+\[
+ U^{ij}_{ab}\simeq U^{ij}_{00}M_{j,b}M_{i,a}
+             \simeq U^{ij}_{00}M_{i,a}M_{j,b}.
+\]
+A good product contraction on this pair therefore gives $U^{ij}_{00}D$ up to negligible error, where $D$ is uniformly moderate as at most $n^2$ terms occur. Its least singular value is bounded below by a power. Since $\sigma_{\min}(AD)\le\norm D_{\op}\sigma_{\min}(A)$ for a square right factor (use $D^{-1}$ if nonsingular), $U^{ij}_{00}$ has a moderate left inverse. This proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Repeated spans]\label{lem:repeat}
+Put $s=r^2$. There are $E_0\subseteq E\subseteq R$ with $|E|\le 2(r-1)+2s^3$, a list of $1\le k\le s$ moderate matrices $T_1,\ldots,T_k$, and $2s$ disjoint groups $J_b\subseteq G=R\setminus E$ of size at most $s$, possibly empty, with the following properties.
+\begin{enumerate}
+\item For $i\in G$ and $a\ne0$, $M_{i,a}\simeq\sum_\ell c_{i,a,\ell}T_\ell$.
+\item For every $b$, each $T_\ell$ is a linear combination, up to negligible error, of $I_r$ and the matrices from $J_b$.
+\item $[T_\ell,T_m]\simeq0$ for every $\ell,m$.
+\end{enumerate}
+All coefficients are uniformly moderate over the original field.
+\end{lemma}
+\begin{proof}
+Vectorize the available matrices as columns of height $s$, always including a permanent copy of $I_r$. For each size, take the largest absolute minor, using zero if no minor of that size exists. Apply the dichotomy to these maxima and choose the largest size $k$ whose maximum is bounded below by a power. It exists because of the identity. Select $k$ columns and $k$ rows attaining that bound. Every available column is approximated by its interpolation on the selected rows. The coefficients are moderate by the cofactor formula. Each remaining coordinate error times the chosen determinant is, up to sign, a bordered $(k+1)$-minor, hence negligible. If $k=s$ interpolation is exact.
+
+Discard the axes of the selected columns temporarily, retaining the permanent identity. Repeat on the remaining columns. The size $k$ cannot increase. As long as it stays the same, each selected group spans the entire list at the start of that stage up to negligible error: its pivot minor has a power lower bound and all larger minors of that original list are negligible. If the size drops, move the axes already removed at that stage to $E$ and start a new stage with the smaller size. After at most $s-1$ drops we obtain $2s$ consecutive groups of the same size. Restore their axes to the available set $G$. Fewer than $2s$ groups of at most $s$ axes were lost per drop. Selecting the first group's columns as $T_\ell$ gives the two span assertions. Represent one member of a commutator using the second group. Lemma~\ref{lem:slice} applies to every cross-group pair, and the permanent identity commutes with everything.
+\end{proof}
+
+\section{A normalized commutative algebra}\label{sec:algebra}
+By Lemma~\ref{lem:lift}, after passing to a subsequence we may change the $T_\ell$ negligibly to make them commute exactly. The span assertions persist, including the original coefficients. Triangularize them over $\CC$ by one unitary matrix. A common eigenvector exists by successively restricting to eigenspaces invariant under the other commuting operators. Iterating on quotients gives an invariant flag and then an adapted orthonormal basis.
+
+At each diagonal position collect the $k$ diagonal entries as a vector. Apply the dichotomy to all pair distances. Group positions at negligible distance, an equivalence relation. Use Lemma~\ref{lem:lift} again, imposing commutation, unitarity, vanishing below the diagonal and equality of the diagonal vectors within each group. These are fixed equations after fixing the grouping. For real input the generators are real variables throughout, while the unitary matrix may be complex. Distinct groups remain separated by powers. We continue to write $T_\ell$ for the adjusted matrices. Denote the distinct diagonal vectors by $\lambda_h=(\lambda_{h\ell})_{\ell=1}^k$, $1\le h\le t\le r$. Write $\D=\FF[T_1,\ldots,T_k]$ for the unital algebra, $\D_\CC$ for its complex span, and $\chi_h$ for evaluation on a diagonal position in group $h$.
+
+\begin{lemma}[Primary components]\label{lem:primary}
+There are moderate nonzero matrices $P_h\in\D_\CC$ satisfying
+\begin{equation}\label{eq:primary}
+\begin{aligned}
+ &P_hP_g=\mathbf 1_{h=g}P_h,\qquad \sum_h P_h=I_r,\qquad [P_h,T_\ell]=0,\\
+ &\prod_{b=1}^r (T_{\ell_b}-\lambda_{h,\ell_b}I_r)P_h=0
+                  \quad(\ell_1,\ldots,\ell_r\in[k]).
+\end{aligned}
+\end{equation}
+In the real case conjugation permutes the pairs $(P_h,\lambda_h)$.
+\end{lemma}
+\begin{proof}
+For each $g\ne h$ select $\ell=\ell(h,g)$ maximizing the separation of the two entries. Form
+\[
+ Q_h=\prod_{g\ne h}
+ \frac{T_{\ell(h,g)}-\lambda_{g,\ell(h,g)} I_r}
+ {\lambda_{h,\ell(h,g)}-\lambda_{g,\ell(h,g)}} .
+\]
+It is moderate and has diagonal one in group $h$, zero elsewhere. Choose a fixed real polynomial $p$ congruent to zero modulo $z^r$ and one modulo $(z-1)^r$. Since $Q_h^r(Q_h-I_r)^r=0$, $P_h=p(Q_h)$ is idempotent. For $h\ne g$ the product $P_hP_g$ is an idempotent with zero diagonal in a triangular basis, hence zero. The same applies to $I_r-\sum_h P_h$. All $(T_\ell-\lambda_{h\ell} I_r)P_h$ are strictly upper triangular in that basis, giving the last identity.
+
+On the range of $P_h$ each $T_\ell$ is $\lambda_{h\ell}$ times identity plus a nilpotent. On any other range at least one of the differences is invertible. Thus the ranges are precisely the joint generalized eigenspaces, permuted by conjugation for real generators. The projections along their direct sum have the same symmetry. Pass to a subsequence fixing the permutation.
+\end{proof}
+
+For $i\in G$ retain $M_{i,0}=I_r$ and replace $M_{i,a}$ for $a\ne0$ by $\sum_\ell c_{i,a,\ell}T_\ell$. The change is uniformly negligible. The slice relation still holds and all these matrices now commute. Set
+\begin{equation}\label{eq:norm}
+\begin{aligned}
+ m_{i,h}&=(\chi_h(M_{i,a}))_a,\quad s_{i,h}=\norm{m_{i,h}}_2\ge1,
+ \quad w_{i,h}=m_{i,h}/s_{i,h},\\
+ D_i&=\sum_h s_{i,h}^{-1}P_h,\qquad B_{i,a}=M_{i,a}D_i,\qquad
+ B_{i,a}P_h=w_{i,h,a}P_h+N_{i,a,h}.
+\end{aligned}
+\end{equation}
+The zeroth entry gives the lower bound. Both $D_i$ and $D_i^{-1}=\sum_h s_{i,h}P_h$ are moderate. For real data the paired terms show $D_i$ is real, hence in $\D$ by taking real parts of coefficients. Write $\mathfrak n_h=\ker(\chi_h)\cap\D_\CC P_h$. The matrices $N_{i,a,h}$ lie in $\mathfrak n_h$. Subtracting a polynomial's value at $\lambda_h$ leaves a sum of multiples of the coordinate differences. Thus \eqref{eq:primary} gives $\mathfrak n_h^r=0$.
+
+\section{Long products in Frobenius norm}\label{sec:products}
+For $D\subseteq G$ form the matrix-valued array
+\[
+ \B_D(a_D)=\prod_{i\in D} B_{i,a_i},\qquad
+ \norm{\B_D}^2=\sum_{a_D}\norm{\B_D(a_D)}^2 .
+\]
+The empty product is $I_r$.
+\begin{lemma}[Uniform product bound]\label{lem:products}
+These norms are uniformly moderate. If the generators, projections and diagonal vectors change negligibly, preserving commutation and \eqref{eq:primary} with the same indexing, then recomputing \eqref{eq:norm} with the same coefficients changes all $\B_D$ negligibly in the displayed norm.
+\end{lemma}
+\begin{proof}
+Expand separately on each component $h$. Only terms with a set $A$ of at most $r-1$ positions carrying $N$ can survive. With none the array is $(\bigotimes_{i\in D} w_{i,h})P_h$. Otherwise its norm is at most
+\[
+ \prod_{i\in D\setminus A}\norm{w_{i,h}}_2
+ \prod_{i\in A}\left(\sum_a\norm{N_{i,a,h}}^2\right)^{1/2}.
+\]
+The first product is one. The second contains a bounded number of moderate factors. There are at most $t\sum_{j=0}^{r-1}\binom dj$ terms. Under perturbation the scalars are evaluated by substitution at the new diagonal vectors. The denominators remain at least one, so $w,N$ change negligibly. Differences of tensor products of unit vectors are bounded by the sum of individual differences by telescoping. Compare the bounded products of $N$ the same way. The mixed vanishing in \eqref{eq:primary} holds for each system separately, justifying both truncations.
+\end{proof}
+
+\begin{lemma}[Simultaneous slice relations]\label{lem:project}
+Write $U(e,a_G)$ for the length-$r$ row of $U$ in \eqref{eq:ref} indexed by $e$ on $E$ and $a_G$ on $G$. There is a moderate matrix $C$ over $\FF$ such that, in full Frobenius norm,
+\begin{equation}\label{eq:project}
+ U(e,a_G)\simeq C(e,:)\B_G(a_G).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work in the component with identity $P_h$. Put
+\[
+ J_{i,h}=\sum_a\overline{w_{i,h,a}}B_{i,a}P_h=P_h+K_{i,h},\qquad
+ K_{i,h}\in\mathfrak n_h.
+\]
+The inverse in this component is $P_h+\sum_{b=1}^{r-1}(-K_{i,h})^b$. Any subproduct of the inverses is uniformly moderate: the scalar part is one and the same nilpotent truncation applies. Use $P_h$ for the empty subproduct.
+
+For an array of row vectors $V$ with only site $i$ displayed, put
+\begin{equation}\label{eq:oblique}
+ (\mathcal P_i V)_a=
+ \sum_h\left(\sum_b\overline{w_{i,h,b}}V_b\right)J_{i,h}^{-1}B_{i,a}P_h .
+\end{equation}
+If $V_b=V_0M_{i,b}$ then the inner sum times $P_h$ equals $s_{i,h} V_0 J_{i,h}$. Thus $\mathcal P_i$ fixes such arrays. Its norm is moderate and Lemma~\ref{lem:slice} gives $\mathcal P_i U\simeq U$ uniformly. The operators commute as they act on separate physical sites and multiply on the right by commuting matrices.
+
+In a product of these operators over $D$, mixed components vanish. For each $h$, contract the sites in $D$ against the unit tensor $\bigotimes_{i\in D}w_{i,h}$, multiply on the right by $\prod_{i\in D}J_{i,h}^{-1}$ and restore the indices by right multiplication by $\B_D(a_D)P_h$. For the restoration step, let $b$ index the remaining sites and $V_b$ be the rows after contraction and multiplication by the inverses. Then
+\[
+ \sum_{b,a_D}\norm{V_b\B_D(a_D)P_h}^2
+ \le \left(\sum_b\norm{V_b}^2\right)\norm{\B_D}^2\norm{P_h}_{\op}^2 .
+\]
+Summing the bounds on the norms over $h$ and using Lemma~\ref{lem:products} gives a moderate operator norm for every partial product, uniformly in $D$. Telescoping the difference between the identity and the product over $G$ gives at most $d$ terms, each a partial product applied to $U-\mathcal P_i U$. The total error is negligible. Take
+\[
+ C(e,:)=\sum_h\left(\sum_{a_G}\Bigl(\prod_{i\in G}\overline{w_{i,h,a_i}}\Bigr) U(e,a_G)\right)
+                     \prod_{i\in G}J_{i,h}^{-1}.
+\]
+For each $h$ the inner sum contracts $U$ against the unit tensor $\bigotimes_{i\in G}w_{i,h}$. By Cauchy--Schwarz its Frobenius norm over all rows is at most $\norm U$, independently of $|G|$. The $t\le r$ inverse products are moderate, so $C$ is moderate. For real input conjugation pairs the terms. Multiplying by $\B_G$ gives \eqref{eq:project}, with $C=U$ when $G$ is empty.
+\end{proof}
+
+With $p$ indexing $P$ define
+\begin{equation}\label{eq:model}
+ X^\circ(p,e,a_G)=C(e,:)\B_G(a_G)L(p,:)^{\trp}.
+\end{equation}
+By \eqref{eq:ref} and \eqref{eq:project} we have $X^\circ\simeq X$, whence $\Gamma_r(X^\circ)\simeq0$.
+
+\section{A finite system for every cut}\label{sec:finish}
+\subsection{Reading words on the two sides}
+Let $\W$ consist of all words of length at most $s=r^2$ in $[k]$. Write $T_w$ for the corresponding product, including $T_{\varnothing}=I_r$. These words span $\D$. Indeed, the spaces spanned by products up to a given length strictly increase until they are closed under multiplication by every generator. Their dimensions are at most $s$. We keep the full list to avoid any conditioning assumption on a basis.
+
+Put $G_1=\bigcup_{b=1}^s J_b$, $G_2=\bigcup_{b=s+1}^{2s} J_b$, $G_0=G\setminus(G_1\cup G_2)$ and $D_{(j)}=\prod_{i\in G_j} D_i$ for $j=1,2$. Each of $G_1,G_2$ has size at most $s^2$, so $D_{(j)}$ and its inverse are moderate. For $G_j=\varnothing$ we have $D_{(j)}=I_r$ and functionals on $H_\varnothing=\FF$ act by scalars. For each word and each $j=1,2$ there is a moderate linear functional on $H_{G_j}$ with
+\begin{equation}\label{eq:word}
+ f_w^{(j)}(\B_{G_j})\simeq D_{(j)}T_w .
+\end{equation}
+Indeed, taking index zero throughout one group gives the product of its $D_i$. Changing just one index to $a$ multiplies this by $M_{i,a}$. The second assertion of Lemma~\ref{lem:repeat} reads one generator by a linear combination. Assign successive letters to distinct groups, using zeros elsewhere. For $J_b=\varnothing$ the same lemma gives $T_\ell\simeq cI_r$ for a moderate scalar $c$. There are at most $s$ letters.
+
+\begin{lemma}[A joint contraction]\label{lem:sign}
+There exists a norm-one linear functional $f$ over $\FF$ on $H_{G_0}$ such that $Z=f(\B_{G_0})\in\D$ is invertible with moderate inverse.
+\end{lemma}
+\begin{proof}
+Each $z_h=\chi_h(\B_{G_0})=\bigotimes_{i\in G_0}w_{i,h}$ is a unit vector. Choose its real or imaginary part of norm at least $1/\sqrt2$ and normalize that part to a real unit vector $u_h$. Use the sign argument of Bang's lemma \cite[Theorem 2.5]{bang}. Choose signs maximizing $\norm v$ for $v=\sum_h\epsilon_h u_h$. Flipping just sign $h$ gives $\epsilon_h\langle v,u_h\rangle\ge1$. Thus $f=v^{\trp}/\norm v$ has $\abs{f(z_h)}\ge1/(\sqrt2 t)$ for every $h$. Use the complex-linear extension if needed. This functional acts on one whole side, so it need not be a product. The diagonal entries of the triangularized $Z$ are among these scalars. Its determinant has absolute value at least $(\sqrt2 t)^{-r}$ and its norm is moderate by Lemma~\ref{lem:products}. Use the adjugate formula. If $G_0=\varnothing$ one can take $Z=I_r$.
+\end{proof}
+
+\subsection{The remaining rank constraints}
+Set $H=D_{(1)}D_{(2)}Z$ and $C^\natural=CH$. Then $H,H^{-1},C^\natural$ are moderate. For $S\subseteq P\cup E$ put $\bar S=(P\cup E)\setminus S$. Write $x_S$ and $x_{\bar S}$ for the restrictions of the multi-index $x=(p,e)$ on $P\cup E$ to the two sides. Define
+\begin{equation}\label{eq:core}
+ \K_S[(x_S,w),(x_{\bar S},v)]
+       = C^\natural(e,:) T_wT_v L(p,:)^{\trp},
+       \qquad w,v\in\W.
+\end{equation}
+\begin{lemma}[Two-sided readout]\label{lem:read}
+Each $\K_S$ is negligibly close to a matrix of rank at most $r$.
+\end{lemma}
+\begin{proof}
+Start with the $S\cup G_1$ cut of $X^\circ$. On the row side apply the map with rows $f_w^{(1)}$ on $G_1$. On the column side apply $f$ on $G_0$ and the map with rows $f_v^{(2)}$ on $G_2$. These maps have moderate norms. The resulting matrix is still negligibly close to rank at most $r$. By \eqref{eq:word} and commutation each entry differs negligibly from
+\[
+ C(e,:)D_{(1)}T_w D_{(2)}T_v Z L(p,:)^{\trp}
+   = C^\natural(e,:)T_w T_v L(p,:)^{\trp}.
+\]
+There are only boundedly many entries, even if $G_0$ grows.
+\end{proof}
+
+\smallhead{Why commutation is insufficient}
+Take $r=4$ and the algebra spanned by $I_4$ and the matrix units $E_{13}, E_{14}, E_{23}, E_{24}$. Products of any two of the four units vanish. Take $P$ and $E$ each to be a single four-dimensional axis, $L=C^\natural=I_4$. For $S=P\cup E$, columns of \eqref{eq:core} restricted to the empty row word include the vectorizations of five independent matrices. The rank exceeds four. These five directions can also be read from actual sites using the choices $(I_4,E_{13},E_{14})$ and $(I_4,E_{23},E_{24})$ on two sites on each side. This is the reason for imposing the minors below.
+
+\subsection{Exact repair}
+Relabel the bounded index sets and fix their sizes on a subsequence. Use only the variables
+\[
+      T_1,\ldots,T_k,\qquad (P_h,\lambda_h)_{h=1}^t,\qquad C^\natural,\quad L .
+\]
+Impose pairwise commutation of the generators, \eqref{eq:primary}, and the vanishing of every $(r+1)$-minor of \eqref{eq:core} for every $S\subseteq P\cup E$. In the real case require real $T_\ell,C^\natural,L$ and the fixed conjugation identities for $P_h,\lambda_h$. These are fixed real polynomial equations. Indeed $|P|\le r-1$, $|E|\le 2(r-1)+2r^6$, the local dimensions equal $n$, and $|\W|\le\sum_{a=0}^{r^2}(r^2)^a$. Crucially, no $c_{i,a,\ell}$, $f$ or long product occurs in the system. Absorbing $H$ into $C^\natural$ made this possible.
+
+The initial data are moderate, and Lemma~\ref{lem:read} gives negligible residuals for the minors by polynomial expansion around rank-$r$ or lower matrices. Use Lemma~\ref{lem:lift} to obtain an exact tuple on a subsequence. Denote corrected quantities by hats. All changes are negligible. Distinct diagonal vectors remain separated by powers and the idempotents remain nonzero since a nonzero idempotent has operator norm at least one.
+
+The corrected $\widehat P_h$ belong to the complex span of the corrected algebra $\widehat\D$. Use the interpolation polynomial from Lemma~\ref{lem:primary} with the corrected data. On each image of $\widehat P_g$ the corresponding $\widehat Q_h$ differs from $\mathbf 1_{h=g}I$ by an element whose $r$th power is zero by \eqref{eq:primary}. Thus $p(\widehat Q_h)$ has exactly the prescribed action on the direct sum. On the image of $\widehat P_g$, any polynomial $q(\widehat T)$ differs from $q(\widehat\lambda_g)I$ by a nilpotent, again by \eqref{eq:primary}. If $q(\widehat T)=0$, this forces $q(\widehat\lambda_g)=0$ since the image is nonzero. Thus evaluation at $\widehat\lambda_g$ is independent of the polynomial representation. No conditioning of a new triangularization is needed.
+
+Keep $M_{i,0}=I_r$. For $a\ne0$ use the original coefficients $c_{i,a,\ell}$ with the corrected generators. Recompute \eqref{eq:norm}, keeping $f$ fixed. Lemma~\ref{lem:products} gives
+\[
+ \widehat\B_G\simeq\B_G,\qquad \widehat Z=f(\widehat\B_{G_0})\simeq Z,\qquad
+ \widehat H=\widehat D_{(1)}\widehat D_{(2)}\widehat Z\simeq H.
+\]
+Since $H^{-1}$ is moderate, $\widehat H$ is eventually invertible with $\widehat H^{-1}\simeq H^{-1}$. This inverse belongs to $\widehat\D$: multiplication by $\widehat H$ is injective on the finite-dimensional unital algebra, hence surjective. Conjugation symmetry ensures all reconstructed data needed over $\RR$ are real.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Define a single tensor by
+\begin{equation}\label{eq:final}
+ \boxed{\quad
+ \widehat X(p,e,a_G)=
+ \widehat C^\natural(e,:)\widehat H^{-1}\widehat\B_G(a_G)
+ \widehat L(p,:)^{\trp}.\quad}
+\end{equation}
+The full array bound and $C^\natural H^{-1}=C$ give $\widehat X\simeq X^\circ\simeq X$. For any cut $S\cup J$ with $S\subseteq P\cup E$ and $J\subseteq G$, use the word expansions in $\widehat\D$
+\[
+ \widehat H^{-1}\widehat\B_J(a_J)=\sum_{w\in\W}u_w(a_J)\widehat T_w,\qquad
+ \widehat\B_{G\setminus J}(a_{G\setminus J})
+ =\sum_{v\in\W} b_v(a_{G\setminus J})\widehat T_v .
+\]
+Substitution in \eqref{eq:final} applies the matrices $(u_w(a_J))$ and $(b_v(a_{G\setminus J}))$ to the row and column word indices of $\widehat\K_S$, respectively. This preserves the rank bound $r$ regardless of the norms of the two maps.
+
+Undoing the local compression gives a tensor in the original $\V_n$ at negligible distance from $X_j$. This proves the sequential criterion of Section~\ref{sec:lift} and hence Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Consequences and scope}
+\begin{corollary}\label{cor:local}
+For fixed $n$ the conclusion of Theorem~\ref{thm:main} holds with $\Gamma_n$ replaced by $\max_{|A|\le n} E_n(A;X)$, after changing the constant and the integer exponent parameter.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:small} gives an upper bound $C d^{1/2+a_n/N_n}\eps^{1/N_n}$ with the indicated local error $\eps\le1$. Interpolate with the bound one using $\min(1,u)\le u^{N_n/(N_n+2a_n)}$. Round $N_n+2a_n$ up to an integer.
+\end{proof}
+The simultaneous result is an existence theorem. Neither the numerical size of the exponent nor efficient reconstruction follows from the argument. Even for small fixed ranks the bounded word matrices can be large. The proofs leave open how well one can do at a prescribed error exponent.
+
+\smallhead{Rank one}\label{par:rankone}
+For $n=1$ one can take $K=N=1$ in \eqref{eq:interface}. In fact, suppose only that the singleton cuts have rank-one or zero witnesses $Z_i$ with squared errors at most $\eta_i$. Let $\Pi_i$ act on factor $i$ by orthogonal projection onto the column space of the corresponding flattening of $Z_i$. For any current approximation $V$, orthogonality gives
+\[
+ \norm{X-\Pi_i V}^2
+ =\norm{(I-\Pi_i)X}^2+\norm{\Pi_i(X-V)}^2
+ \le \eta_i+\norm{X-V}^2 .
+\]
+Starting with $V=X$ and applying each projection once gives squared error at most $\sum_i\eta_i$. The result lies in a tensor product of spaces of dimension at most one, hence satisfies every cut simultaneously.
+
+\paragraph{Formalization.} The Lean~4 development uses arrays and squared Frobenius errors. It proves the rank-one case for all formats and the equivalence of \eqref{eq:interface} to the sequential criterion of Section~\ref{sec:lift}, with common constants for both fields. It also proves Lemmas~\ref{lem:block} and~\ref{lem:lift}, the sign estimate in Lemma~\ref{lem:sign}, and the passage from the ranks in \eqref{eq:core} to all cuts of \eqref{eq:final} under the stated algebraic hypotheses. The construction of simultaneous approximants for general sequences remains to be formalized.
+
+\smallhead{Acknowledgement}
+AI tools assisted with proof exploration, mathematical checks, drafting and formalization.
+
+\begin{thebibliography}{9}
+\bibitem{basu} S. Basu and A. Mohammad-Nezhad, \emph{Improved effective {\L}ojasiewicz inequality and applications}, \href{https://arxiv.org/abs/2211.10034}{arXiv:2211.10034}.
+\bibitem{dk} J. Draisma and J. Kuttler, \emph{Bounded-rank tensors are defined in bounded degree}, Duke Math. J. 163 (2014), 35--63. \href{https://arxiv.org/abs/1103.5336}{arXiv:1103.5336}.
+\bibitem{lovitz} B. Lovitz and A. Lowe, \emph{Nearly tight bounds for testing tree tensor network states}, \href{https://arxiv.org/abs/2410.21417}{arXiv:2410.21417}.
+\bibitem{odagiri} Y. Odagiri, \emph{Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts}, \href{https://hexagonmath.org/2612.08203}{Hexagon 2612.08203} (2026).
+\bibitem{oseledets} I. V. Oseledets, \emph{Tensor-train decomposition}, SIAM J. Sci. Comput. 33 (2011), 2295--2317. \href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
+\bibitem{bang} W. Verreault, \emph{Plank theorems and their applications: a survey}, \href{https://arxiv.org/abs/2203.05540}{arXiv:2203.05540}.
+\end{thebibliography}
+\end{document}

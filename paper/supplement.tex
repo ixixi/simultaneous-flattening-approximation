@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=26mm,vmargin=24mm,headheight=14pt]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\smallhead}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\allowdisplaybreaks[1]
+\setlength\emergencystretch{1.6em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 27 December 2026}
+\newcommand{\PaperTitle}{Logarithmic Tests for Bounded Flattening Rank}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint supplement}}
+\title{\bfseries\fontsize{18}{22}\selectfont\PaperTitle\\[4pt]
+\large Supplement to \emph{Simultaneous Approximation by Tensors\\of Bounded Flattening Rank}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+At fixed rank $n$, a list of $O_n(\log d)$ cuts controls the largest Frobenius tail over all bipartitions of a $d$-factor tensor over the reals or complexes. The loss is polynomial in $d$ and linear in the observed tail. The order of the number of tests is necessary. We give a sufficient incidence condition and a counterexample to extending the two rank-two separation conditions unchanged. We use the small-side reduction and the simultaneous theorem of the main paper, which do not depend on this supplement.
+\end{abstract}
+\section{Tests fixed before the input}
+Let $I=[d]$, $d\ge2$. For a finite-dimensional real or complex tensor $X$, let $E_k(S;X)$ be the Frobenius distance of its $S\mid S^c$ flattening to matrices of rank at most $k$. Put $\Gamma_k=\max_{S\subseteq I}E_k(S;X)$ and write $\Delta_k$ for the distance to tensors with all flattening ranks at most $k$, over the same field. We use two assertions from the main paper \cite{main}:
+\begin{align}
+ \Gamma_n&\le c_nd^{a_n}\max_{|S|\le n}E_n(S;X),\label{eq:red}\\
+ \Delta_n&\le C_n\sqrt d\,\Gamma_n^{1/N_n}\quad(\norm X=1).\label{eq:sim}
+\end{align}
+Here $n\ge1$ is fixed and all constants depend on $n$ only.
+\begin{theorem}\label{thm:tests}
+For some constants $A_n,B_n,b_n>0$ and each $d$ there is a list $\mathcal C$ of at most $A_n\log(2d)$ subsets of $I$, independent of $X$, the local dimensions and the field, such that
+\[
+ \Gamma_n\le B_n d^{b_n}\eps,\qquad
+ \eps=\max_{C\in\mathcal C}E_n(C;X).
+\]
+Consequently $\Delta_n\le D_n\sqrt d\,\eps^{\alpha_n}$ on the unit sphere for some $D_n,\alpha_n>0$ depending only on $n$.
+\end{theorem}
+We mark one side of each cut. Repetitions are allowed for counting, and trivial cuts are assigned zero error. Only distinct nontrivial unoriented cuts need be measured. Write
+\[
+ \theta=\frac{\log(n+1)-\log n}{2\log(n+1)},\qquad
+ \gamma=(1-\theta)\log(n+1)-\log n>0 .
+\]
+\begin{description}
+\item[(F)] Each $S$ with $1\le |S|\le n$ is contained in some marked side. For a uniform list entry conditional on $S\subseteq C$, each $i\notin S$ belongs to $C$ with probability at most $\theta$.
+\end{description}
+\begin{lemma}\label{lem:list}
+There is a list satisfying (F) of length
+$m=\lceil32(n+2)p^{-(n+1)}\log(2d)\rceil$, where $p=\theta/4$.
+\end{lemma}
+\begin{proof}
+Include each axis independently with probability $p$ in each independent entry. For each $S$, the count $N_S$ of containing entries has mean $mp^{|S|}$. Its probability of falling below half this mean is at most $\exp(-mp^{|S|}/8)$ by the binomial Chernoff bound. Conditional on the containing indices, the count also containing any fixed $i\notin S$ is binomial with parameters $N_S,p$. The probability of exceeding $2pN_S$ is at most $\exp(-pN_S/3)$. On the good lower-count event this is at most $\exp(-mp^{n+1}/8)$. There are at most $2(2d)^{n+1}$ individual failure events, including the small-count events. Their total probability is less than one, and $2p<\theta$.
+\end{proof}
+
+\section{Compression independent of the original dimensions}
+Capping $X_{[T]}$ at height $s\ge0$ replaces each singular value $\sigma_a$ by $\min(\sigma_a,s)$, keeping the singular vectors fixed. This contraction on the $T$ side cannot increase a matrix tail for any cut with $T$ on one side.
+\begin{lemma}\label{lem:intersection}
+For $T=A\cap B$ and $u,v\ge1$,
+\[
+ E_{4uv^2}(T;X)\le 2(E_u(A;X)+E_v(B;X)).
+\]
+\end{lemma}
+\begin{proof}
+Let $k=4uv^2$ and $s=\sigma_k(X_{[T]})$. Assume $s>0$ and cap at this height, giving $Z$. Then
+$E_k(T;X)\le\norm Z$, $\norm Z\ge\sqrt k\,s$ and $\norm{Z_{[T]}}_{\op}=s$. Truncate the $B$ cut to at most $v$ terms $Z'=\sum_j x_j\otimes y_j$ with the $y_j$ orthonormal on $B^c$. Each $x_j$ is a contraction on $B^c$, so its $T$-flattening has operator norm at most $s$. The $A$-flattening of the term is up to permutations the Kronecker product of this matrix and the $A\setminus B$ flattening of $y_j$. Thus $\norm{Z'_{[A]}}_{\op}\le vs$. Project on the leading at most $u$ left directions of $Z_{[A]}$, using the projection $P$. We have
+\[
+ \norm Z\le\norm{(1-P)Z}+\norm{P(Z-Z')}+\norm{PZ'}
+ \le E_u(A;X)+E_v(B;X)+\sqrt u\,vs.
+\]
+The last summand is at most $\norm Z/2$. If $s=0$ the claimed tail is zero.
+\end{proof}
+Starting with $A_0=I$, intersect successively with the marked sides containing $i$. By (F) the last set is $A_\ell=\{i\}$ for some $\ell\le m$. Put $e_j=E_{(4n^2)^j}(A_j;X)$. The full cut has one column, so $e_0=E_1(I;X)=0$. Lemma~\ref{lem:intersection} with $v=n$ gives $e_j\le2(e_{j-1}+\eps)$, hence $e_j\le 2(2^j-1)\eps$. Thus $E_R(\{i\};X)\le 2(2^m-1)\eps$ for $R=(4n^2)^m$. To obtain $X_0$, retain the leading $R$ left singular directions at each site, or all of them if fewer. The projections commute, giving
+\[
+ \norm{X-X_0}\le2^{m+1}\sqrt d\,\eps,\qquad
+ E_n(C;X_0)\le\eps\quad(C\in\mathcal C).
+\]
+
+\section{Averaging on complements}
+For a unit tensor $W$ define $h(B)$ as the entropy of the squared singular values across the $B$ cut, with natural logarithms. This is the von Neumann entropy of the reduced state. Complexification preserves the values in the real case. Strong subadditivity \cite{ruskai} gives $h(A)+h(B)\ge h(A\cup B)+h(A\cap B)$.
+
+\begin{lemma}\label{lem:entropy}
+Let $D$ be a random subset of nonempty $J$ containing each element with probability at least $1-\theta$. Then $\mathbb E h(D)\ge(1-\theta)h(J)$. If the local dimensions are at most $R$ then for any cut $B$, writing $z=E_n(B;W)$,
+\[
+ h(B)\le\log n+(3+d\log R)z.
+\]
+\end{lemma}
+\begin{proof}
+Order $J$ by decreasing marginal probabilities $p_i$ and write $J_i$ for the first $i$ elements, $s=|J|$. Submodularity bounds each increment in the increasing enumeration of $D$ below by the increment with the whole preceding prefix present. Thus
+\[
+ \mathbb E h(D)\ge\sum_i p_i(h(J_i)-h(J_{i-1}))
+ =p_s h(J)+\sum_{i<s}(p_i-p_{i+1})h(J_i).
+\]
+Use nonnegativity. Entropy need not be monotone. For the upper bound, split the distribution into its first $n$ entries and a tail of mass $z^2$. The entropy is at most $\log n+h_{\rm bin}(z^2)+z^2d\log R$. Use $h_{\rm bin}(x)\le3\sqrt x$ on $[0,1]$, which follows from $-x\log x\le(2/e)\sqrt x$ and $-(1-x)\log(1-x)\le x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tests}]
+Work in the projected spaces. Fix $1\le |S|\le n$. If $s=\sigma_{n+1}((X_0)_{[S]})>0$, cap at $s$ on $S$ to get $Z$ and put $W=Z/\norm Z$. At least $n+1$ singular values of $Z_{[S]}$ equal the maximum $s$, so $\norm Z^2\ge(n+1)s^2$. On the complementary cut $J=I\setminus S$ the largest squared singular value of $W$ is therefore $p_{\max}=s^2/\norm Z^2\le1/(n+1)$. Hence $h(J)\ge-\log p_{\max}\ge\log(n+1)$.
+Choose $C$ uniformly among marked sides containing $S$ and put $D=I\setminus C$. Condition (F) gives the hypothesis of Lemma~\ref{lem:entropy}. Capping acted entirely within $C$, so $E_n(D;W)\le\eps/\norm Z$. Therefore
+\[
+ (1-\theta)\log(n+1)\le\log n+(3+d\log R)\eps/\norm Z.
+\]
+Since $E_n(S;X_0)\le\norm Z$, including the trivial zero-tail case gives
+\[
+ \max_{|S|\le n} E_n(S;X)
+ \le \left(2^{m+1}\sqrt d+(3+d\log R)/\gamma\right)\eps .
+\]
+The coefficient is polynomially bounded in $d$. Apply \eqref{eq:red}, then \eqref{eq:sim}, interpolating with $\Delta_n\le1$ on the unit sphere. One may take $\alpha_n=1/(N_n+2b_n)$.
+\end{proof}
+
+\section{Limitations and lower bound}
+\begin{proposition}\label{prop:lower}
+If all local dimensions are at least two and $d\ge2(\lfloor\log_2 n\rfloor+1)$, any fixed list forcing the exact rank bound needs at least $\lceil\log_2 d\rceil$ tests.
+\end{proposition}
+\begin{proof}
+If two axes have identical membership strings, place a Bell pair on them and on each of $q=\lfloor\log_2 n\rfloor$ additional disjoint pairs. Complete with unit vectors. Each separated pair contributes a factor two to the matrix rank. Every test has rank at most $2^q$, yet a cut separating all pairs has rank $2^{q+1}$. Thus membership strings must be distinct.
+\end{proof}
+
+The rank-two criteria of \cite{ranktwo} require simultaneous separation of any two disjoint pairs, and separation of any designated axis of dimension at least three from two others. Take all singleton tests and $12\mid34,13\mid24$. They meet both conditions. In dimensions $(2,2,2,3)$ the tensor
+\[
+ |0000\rangle+|0011\rangle+|0102\rangle+|1110\rangle
+\]
+has tested ranks $2,2,2,3,3,3$ and rank four on $14\mid23$, as seen by the four distinct rows and columns on that cut. Adding $n-3$ disjoint product terms in fresh orthogonal directions on every axis increases each nontrivial rank by $n-3$. The two conditions therefore fail for every $n\ge3$. Condition (F) is sufficient and we make no necessity claim for it. The constants in the list construction can grow rapidly with $n$.
+
+\begin{thebibliography}{9}
+\bibitem{main} Y. Odagiri, \emph{Simultaneous Approximation by Tensors of Bounded Flattening Rank}, accompanying preprint, Theorem 1.1 and Proposition 2.2.
+\bibitem{ranktwo} Y. Odagiri, \emph{Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts}, \href{https://hexagonmath.org/2612.08203}{Hexagon 2612.08203} (2026).
+\bibitem{ruskai} M. B. Ruskai, \emph{Inequalities for quantum entropy: a review with conditions for equality}, \href{https://arxiv.org/abs/quant-ph/0205064}{arXiv:quant-ph/0205064}.
+\end{thebibliography}
+\end{document}

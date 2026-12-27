@@ -1,0 +1,49 @@
+# Simultaneous Approximation by Tensors of Bounded Flattening Rank
+
+YURI ODAGIRI · [ORCID](https://orcid.org/0009-0001-2250-1784)
+
+[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Formalization status](FORMALIZATION.md)
+
+Can separate low-rank matrix approximations for every split of a tensor be replaced by one tensor satisfying every split at once?
+
+For each positive integer $n$, Theorem 1.1 gives a constant $C_n>0$ and a positive integer $N_n$. Let $X$ be a unit tensor on $d$ real or complex finite-dimensional factors. If every flattening has Frobenius distance at most $\varepsilon$ to the matrices of rank at most $n$, there exists a tensor $Y$ over the same field such that
+
+$$
+\operatorname{rank}Y_{[S]}\le n\quad\text{for every }S,\qquad
+\lVert X-Y\rVert_F\le C_n\sqrt d\,\varepsilon^{1/N_n}.
+$$
+
+The constants are chosen before the number and sizes of the factors. This assertion concerns matrix ranks of bipartitions. It gives neither a CP rank bound nor an efficient reconstruction algorithm. The supplement studies how to choose logarithmically many tests in advance.
+
+## Lean development
+
+The [coordinate statement](SimApprox/Basic.lean) uses the squared Frobenius error in (2). The constants are shared by the real and complex instances. **Theorem 1.1 remains open in Lean.**
+
+For **rank one**, [the complete coordinate theorem](SimApprox/RankOne.lean) holds with $N=K=1$. The singleton cuts suffice. Their squared error budgets may differ, and one output tensor has squared error at most their sum.
+
+For general ranks, [the sequential criterion](SimApprox/Scale/Reduction.lean) and [active rank selection](SimApprox/Extract/Gap.lean) reduce (2) to a problem with an obstruction at the preceding rank. Other proved steps include [uniform block contractions](SimApprox/Cut/UniformBlock.lean), [lifting fixed polynomial equations](SimApprox/Poly/Complex.lean), and [transfer of the repaired rank bounds to all cuts](SimApprox/Core/ExactRank.lean). The [formalization table](FORMALIZATION.md) specifies the hypotheses and missing steps.
+
+Lean 4.37.1 and Mathlib revision `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` are pinned. From the repository root, fetch the relevant cache on first use, build the library and inspect the declaration types and axioms.
+
+```sh
+lake exe cache get SimApprox
+lake build SimApprox
+lake env lean checks/Verify.lean
+```
+
+## Building the preprint and supplement
+
+Each TeX file is self-contained. Run pdfLaTeX three times on each file to resolve the references.
+
+```sh
+cd paper
+for file in main supplement; do
+  for pass in 1 2 3; do
+    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$file.tex" || exit 1
+  done
+done
+```
+
+## Prior work
+
+The [earlier exact rank-two paper](https://github.com/ixixi/tensor-flattening-tests) characterizes cut families over arbitrary fields. The current problem is metric and uses real or complex inner products. The manuscript contains the proof, context and references.
