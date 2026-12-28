@@ -35,7 +35,7 @@
 \clubpenalty=8000
 \widowpenalty=8000
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
-\date{Preprint v1.1 \enspace$\cdot$\enspace 27 December 2026}
+\date{Preprint v1.1.1 \enspace$\cdot$\enspace 28 December 2026}
 \newcommand{\PaperTitle}{Simultaneous Approximation by Tensors of Bounded Flattening Rank}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{18}{22}\selectfont Simultaneous Approximation by Tensors\\of Bounded Flattening Rank}
@@ -86,6 +86,8 @@ Checking a few nested cuts alone can miss a rank obstruction. With four binary a
 
 \smallhead{Context}
 For a pure quantum state, the rank of $X_{[A]}$ is the Schmidt rank across $A\mid A^c$. Membership in $\V_n$ bounds this rank by $n$ for every bipartition.
+
+Cala \cite[Theorem~2]{cala} proves uniform stability on the complex unit ball. Write $\bar E_n(X)=(2^{-d}\sum_{A\subseteq I}E_n(A;X)^2)^{1/2}$ for the root mean square over all cuts, including both trivial cuts. Then $\Delta_n(X)\le h_n(\bar E_n(X))$ for a nondecreasing function $h_n$ depending only on $n$, with $h_n(t)\to0$ as $t\downarrow0$. Since $\bar E_n\le\Gamma_n$, this also gives uniform stability as the worst cut error tends to zero. Theorem~\ref{thm:main} gives a power law in that worst error, with a factor $\sqrt d$ and the same constants over $\RR$ and $\CC$.
 
 Tensor-train approximation \cite{oseledets} uses a chain of cuts. Tests for tree tensor networks \cite{lovitz} also use compatible cuts. Crossing cuts prevent a direct truncation argument here. The exact rank-two problem in \cite{odagiri} asks which subfamilies force all the rank conditions. The supplement \emph{Logarithmic Tests for Bounded Flattening Rank} shows how a fixed list of $O_n(\log d)$ cuts controls $\Gamma_n$. The subspace argument below is inspired by Draisma and Kuttler \cite[Lemma 4.4]{dk}. Their bounded-degree theorem concerns border rank. A fixed-format distance bound would also follow from semialgebraic inequalities \cite{basu}. The difficulty is to keep the exponent independent of the format.
 
@@ -412,7 +414,7 @@ For fixed $n$ the conclusion of Theorem~\ref{thm:main} holds with $\Gamma_n$ rep
 \begin{proof}
 Proposition~\ref{prop:small} gives an upper bound $C d^{1/2+a_n/N_n}\eps^{1/N_n}$ with the indicated local error $\eps\le1$. Interpolate with the bound one using $\min(1,u)\le u^{N_n/(N_n+2a_n)}$. Round $N_n+2a_n$ up to an integer.
 \end{proof}
-The simultaneous result is an existence theorem. Neither the numerical size of the exponent nor efficient reconstruction follows from the argument. Even for small fixed ranks the bounded word matrices can be large. The proofs leave open how well one can do at a prescribed error exponent.
+The general argument gives no numerical value for $1/N_n$ or efficient reconstruction procedure. For $n\ge3$, Cala \cite[Proposition~12]{cala} gives unit complex tensors of fixed format $(n,2,2,n)$ for which both $\Gamma_n$ and $\bar E_n$ are of order $t^2$ while $\Delta_n$ is of order $t$ as $t\downarrow0$. Thus neither cut error admits a power bound for $\Delta_n$ with exponent greater than $1/2$, even in that format.
 
 \smallhead{Rank one}\label{par:rankone}
 For $n=1$ one can take $K=N=1$ in \eqref{eq:interface}. In fact, suppose only that the singleton cuts have rank-one or zero witnesses $Z_i$ with squared errors at most $\eta_i$. Let $\Pi_i$ act on factor $i$ by orthogonal projection onto the column space of the corresponding flattening of $Z_i$. For any current approximation $V$, orthogonality gives
@@ -424,16 +426,16 @@ For $n=1$ one can take $K=N=1$ in \eqref{eq:interface}. In fact, suppose only th
 Starting with $V=X$ and applying each projection once gives squared error at most $\sum_i\eta_i$. The result lies in a tensor product of spaces of dimension at most one, hence satisfies every cut simultaneously.
 
 \smallhead{Lean 4 proofs}
-The table lists the main declarations in the \texttt{SimApprox} namespace. Equation~\eqref{eq:interface} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L41}{\texttt{main\_real\_complex}}. Its equivalence to \eqref{eq:main} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/MetricClaim.lean#L53}{\texttt{simultaneous\_iff\_metric}}. See the \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/FORMALIZATION.md}{proof index} for intermediate steps.
+The table lists the main declarations in the \texttt{SimApprox} namespace. Equation~\eqref{eq:interface} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Main.lean#L41}{\texttt{main\_real\_complex}}. Its equivalence to \eqref{eq:main} is \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/MetricClaim.lean#L53}{\texttt{simultaneous\_iff\_metric}}. See the \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/FORMALIZATION.md}{proof index} for intermediate steps.
 \par\smallskip
 {\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
-\ref{thm:main} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L47}{\texttt{main\_metric}} & \ref{lem:primary} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Algebra/Decomposition.lean#L39}{\texttt{repair\_primary}} \\
-\ref{lem:block} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Cut/UniformBlock.lean#L148}{\texttt{uniform\_block}} & \ref{lem:products} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/Recompute.lean#L101}{\texttt{Products.recomputed\_products}} \\
-\ref{prop:small} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Distance.lean#L164}{\texttt{small\_sides\_distance}} & \ref{lem:project} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/Fitted.lean#L20}{\texttt{Products.simultaneous\_fitted}} \\
-\ref{lem:lift} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Poly/Lift.lean#L146}{\texttt{lift\_fixed\_system}} & \ref{lem:sign} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/JointBounds.lean#L110}{\texttt{Products.joint\_contraction}} \\
-\ref{lem:slice} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Products/MoorePenrose.lean#L121}{\texttt{reference\_slices\_moorePenrose}} & \ref{lem:read} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Core/JointReadout.lean#L91}{\texttt{normalized\_joint\_readout}} \\
-\ref{lem:repeat} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Extract/SliceGenerators.lean#L65}{\texttt{reference\_repeated\_spans}} & \ref{cor:local} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L52}{\texttt{main\_local}} \\
+\ref{thm:main} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Main.lean#L47}{\texttt{main\_metric}} & \ref{lem:primary} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Algebra/Decomposition.lean#L39}{\texttt{repair\_primary}} \\
+\ref{lem:block} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Cut/UniformBlock.lean#L148}{\texttt{uniform\_block}} & \ref{lem:products} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Products/Recompute.lean#L101}{\texttt{Products.recomputed\_products}} \\
+\ref{prop:small} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Distance.lean#L164}{\texttt{small\_sides\_distance}} & \ref{lem:project} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Products/Fitted.lean#L20}{\texttt{Products.simultaneous\_fitted}} \\
+\ref{lem:lift} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Poly/Lift.lean#L146}{\texttt{lift\_fixed\_system}} & \ref{lem:sign} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Products/JointBounds.lean#L110}{\texttt{Products.joint\_contraction}} \\
+\ref{lem:slice} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Products/MoorePenrose.lean#L121}{\texttt{reference\_slices\_moorePenrose}} & \ref{lem:read} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Core/JointReadout.lean#L91}{\texttt{normalized\_joint\_readout}} \\
+\ref{lem:repeat} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Extract/SliceGenerators.lean#L65}{\texttt{reference\_repeated\_spans}} & \ref{cor:local} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Main.lean#L52}{\texttt{main\_local}} \\
 \end{tabular*}\par}
 
 \smallhead{Acknowledgement}
@@ -441,6 +443,7 @@ AI tools assisted with proof exploration, mathematical checks, drafting and form
 
 \begin{thebibliography}{9}
 \bibitem{basu} S. Basu and A. Mohammad-Nezhad, \emph{Improved effective {\L}ojasiewicz inequality and applications}, \href{https://arxiv.org/abs/2211.10034}{arXiv:2211.10034}.
+\bibitem{cala} E. Cala, \emph{All-cut Schmidt-rank stability and bounded product decompositions}, \href{https://github.com/information-composition/research/releases/tag/release-008}{Release 008}, 8 December 2026. \href{https://doi.org/10.5281/zenodo.24980107}{Zenodo 10.5281/zenodo.24980107}.
 \bibitem{dk} J. Draisma and J. Kuttler, \emph{Bounded-rank tensors are defined in bounded degree}, Duke Math. J. 163 (2014), 35--63. \href{https://arxiv.org/abs/1103.5336}{arXiv:1103.5336}.
 \bibitem{lovitz} B. Lovitz and A. Lowe, \emph{Nearly tight bounds for testing tree tensor network states}, \href{https://arxiv.org/abs/2410.21417}{arXiv:2410.21417}.
 \bibitem{odagiri} Y. Odagiri, \emph{Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts}, \href{https://hexagonmath.org/2612.08203}{Hexagon 2612.08203} (2026).

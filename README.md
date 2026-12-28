@@ -2,7 +2,7 @@
 
 YURI ODAGIRI · [ORCID](https://orcid.org/0009-0001-2250-1784)
 
-[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Lean proof index](FORMALIZATION.md) · [Zenodo](https://doi.org/10.5281/zenodo.25689785) · [Hexagon](https://hexagonmath.org/2612.09302)
+[Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Lean proof index](FORMALIZATION.md) · [Zenodo](https://doi.org/10.5281/zenodo.25703082) · [Hexagon](https://hexagonmath.org/2612.09302)
 
 Can separate low-rank matrix approximations for every split of a tensor be replaced by one tensor satisfying every split at once?
 
@@ -51,10 +51,12 @@ done
 
 ## Prior work
 
+[Erald Cala, Theorem 2](https://doi.org/10.5281/zenodo.24980107) proves that on the complex unit ball, the distance to a single tensor satisfying all the rank constraints tends to zero with the root mean square cut error, uniformly in the number and dimensions of the factors. Our estimate gives a power of the maximum cut error with a factor $\sqrt{d}$ over both fields. For $n\ge 3$, Cala's Proposition 12 rules out exponents above $1/2$ even for four factors.
+
 The [earlier exact rank-two paper](https://github.com/ixixi/tensor-flattening-tests) characterizes cut families over arbitrary fields. The current problem is metric and uses real or complex inner products. The manuscript contains the proof, context and references.
 
 ## Version and licenses
 
-Preprint v1.1 completes the Lean proofs, makes the subsequence in Lemma 4.2 explicit and clarifies the operator norm in Lemma 6.2. Theorem 1.1 has the same statement as in the [first version](https://doi.org/10.5281/zenodo.25686936).
+Preprint v1.1.1 adds the comparison with Cala's stability, testing and exponent results. The statements and Lean proofs are unchanged from [v1.1.0](https://doi.org/10.5281/zenodo.25689785), which completed the formalization. Theorem 1.1 has the same statement as in the [first version](https://doi.org/10.5281/zenodo.25686936).
 
 The manuscripts and PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code and project files are licensed under [Apache-2.0](LICENSE).

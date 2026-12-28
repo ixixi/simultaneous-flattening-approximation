@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[hmargin=25mm,vmargin=20mm,headheight=14pt]{geometry}
+\usepackage[hmargin=25mm,vmargin=19mm,headheight=14pt]{geometry}
 \usepackage{xcolor,booktabs}
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
@@ -35,7 +35,7 @@
 \clubpenalty=8000
 \widowpenalty=8000
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
-\date{Preprint v1.1 \enspace$\cdot$\enspace 27 December 2026}
+\date{Preprint v1.1.1 \enspace$\cdot$\enspace 28 December 2026}
 \newcommand{\PaperTitle}{Logarithmic Tests for Bounded Flattening Rank}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint supplement}}
 \title{\bfseries\fontsize{18}{22}\selectfont\PaperTitle\\[4pt]
@@ -134,6 +134,8 @@ The coefficient is polynomially bounded in $d$. Apply \eqref{eq:red}, then \eqre
 \end{proof}
 
 \section{Limitations and lower bound}
+We require one fixed list to work for every input. Cala's randomized quantum test \cite[Corollary~11]{cala} controls the failure probability for each pure state. At fixed rank, distance promise and failure probability, the number of copies is independent of $d$.
+
 \begin{proposition}\label{prop:lower}
 If all local dimensions are at least two and $d\ge2(\lfloor\log_2 n\rfloor+1)$, any fixed list forcing the exact rank bound needs at least $\lceil\log_2 d\rceil$ tests.
 \end{proposition}
@@ -148,16 +150,19 @@ The rank-two criteria of \cite{ranktwo} require simultaneous separation of any t
 has tested ranks $2,2,2,3,3,3$ and rank four on $14\mid23$, as seen by the four distinct rows and columns on that cut. Adding $n-3$ disjoint product terms in fresh orthogonal directions on every axis increases each nontrivial rank by $n-3$. Thus for every $n\ge3$ the two conditions together are insufficient to force rank at most $n$ on all cuts. Condition (F) is sufficient and we make no necessity claim for it. The constants in the list construction can grow rapidly with $n$.
 
 \smallhead{Lean 4 proofs}
-In the \texttt{SimApprox} namespace, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L70}{\texttt{main\_distinct\_tests}} gives both estimates after removing trivial cuts and identifying complementary cuts. We prove \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Entropy/Regroup.lean#L30}{\texttt{cut\_strong\_subadditivity}} over both fields. Lemma~\ref{lem:intersection} follows from the sharper $4uv$ bound in \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/CapIntersection.lean#L75}{\texttt{intersection\_linear}}.
+In the \texttt{SimApprox} namespace, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Main.lean#L70}{\texttt{main\_distinct\_tests}} gives both estimates after removing trivial cuts and identifying complementary cuts. We prove \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Entropy/Regroup.lean#L30}{\texttt{cut\_strong\_subadditivity}} over both fields. Lemma~\ref{lem:intersection} follows from the sharper $4uv$ bound in \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/CapIntersection.lean#L75}{\texttt{intersection\_linear}}.
 \par\smallskip
 {\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
-\ref{thm:tests} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Main.lean#L57}{\texttt{main\_tests}} & \ref{lem:entropy} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Entropy.lean#L29}{\texttt{entropy\_cover}}, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Entropy.lean#L153}{\texttt{finiteEntropy\_upper}} \\
-\ref{lem:list} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/List.lean#L245}{\texttt{test\_list}} & \ref{prop:lower} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Lower.lean#L152}{\texttt{fixed\_tests\_lower}} \\
-\ref{lem:intersection} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/CapIntersection.lean#L98}{\texttt{cap\_intersection}} & $\S$S4 & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/SimApprox/Supplement/Counterexample.lean#L189}{\texttt{rank\_two\_counterexample}} \\
+\ref{thm:tests} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Main.lean#L57}{\texttt{main\_tests}} & \ref{lem:entropy} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/Entropy.lean#L29}{\texttt{entropy\_cover}}, \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/Entropy.lean#L153}{\texttt{finiteEntropy\_upper}} \\
+\ref{lem:list} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/List.lean#L245}{\texttt{test\_list}} & \ref{prop:lower} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/Lower.lean#L152}{\texttt{fixed\_tests\_lower}} \\
+\ref{lem:intersection} & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/CapIntersection.lean#L98}{\texttt{cap\_intersection}} & $\S$S4 & \href{https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/SimApprox/Supplement/Counterexample.lean#L189}{\texttt{rank\_two\_counterexample}} \\
 \end{tabular*}\par}
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cala} E. Cala, \emph{All-cut Schmidt-rank stability and bounded product decompositions}, \href{https://github.com/information-composition/research/releases/tag/release-008}{Release 008}, 8 December 2026. \href{https://doi.org/10.5281/zenodo.24980107}{Zenodo 10.5281/zenodo.24980107}.
 \bibitem{main} Y. Odagiri, \emph{Simultaneous Approximation by Tensors of Bounded Flattening Rank}, accompanying preprint, Theorem 1.1 and Proposition 2.2.
 \bibitem{ranktwo} Y. Odagiri, \emph{Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts}, \href{https://hexagonmath.org/2612.08203}{Hexagon 2612.08203} (2026).
 \bibitem{ruskai} M. B. Ruskai, \emph{Inequalities for quantum entropy: a review with conditions for equality}, \href{https://arxiv.org/abs/quant-ph/0205064}{arXiv:quant-ph/0205064}.

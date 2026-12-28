@@ -23,24 +23,29 @@ classification:
 sources:
   - title: Simultaneous Approximation by Tensors of Bounded Flattening Rank
     authors: [Yuri Odagiri]
-    id: https://doi.org/10.5281/zenodo.25689785
+    id: https://doi.org/10.5281/zenodo.25703082
     type: paper
     location: Theorem 1.1, equations (1) and (2), and Sections 2–8
     relationship: formalizes
     license: CC-BY-4.0
     note: >-
-      Preprint v1.1. The statement of Theorem 1.1 also appears in the
-      first version at https://doi.org/10.5281/zenodo.25686936.
-      This revision specifies the subsequence in Lemma 4.2 and gives
-      a declaration index for the proofs.
+      Preprint v1.1.1 adds the comparison with Cala. The statements
+      and Lean proofs are unchanged from https://doi.org/10.5281/zenodo.25689785.
   - title: Logarithmic Tests for Bounded Flattening Rank
     authors: [Yuri Odagiri]
-    id: https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.0/paper/supplement.pdf
+    id: https://github.com/ixixi/simultaneous-flattening-approximation/blob/v1.1.1/paper/supplement.pdf
     type: paper
     location: Supplement, Sections S1–S4
     relationship: formalizes
     license: CC-BY-4.0
     note: The same Zenodo deposit includes the supplement.
+  - title: All-cut Schmidt-rank stability and bounded product decompositions
+    authors: [Erald Cala]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24980107
+    location: Theorem 2, Corollary 11 and Proposition 12
+    relationship: background
+    note: The comparison concerns stability, randomized testing and the upper limit on error exponents.
   - title: Bounded-rank tensors are defined in bounded degree
     authors: [Jan Draisma, Jochen Kuttler]
     type: paper
@@ -57,7 +62,7 @@ sources:
 related_formalizations:
   - id: https://github.com/ixixi/simultaneous-flattening-approximation/tree/7d51deb4365b76b971f21b7287b08380eed39e95
     relationship: builds-on
-    note: This revision completes the partial Lean development of the first preprint.
+    note: The formalization was completed in v1.1.0.
   - id: https://github.com/ixixi/tensor-flattening-tests
     relationship: other
     note: Earlier work on exact tests for rank two. Section S4 shows why its two separation conditions do not suffice at higher ranks.
