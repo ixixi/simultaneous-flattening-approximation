@@ -4,16 +4,32 @@ YURI ODAGIRI · [ORCID](https://orcid.org/0009-0001-2250-1784)
 
 [Preprint](paper/main.pdf) · [TeX](paper/main.tex) · [Testing supplement](paper/supplement.pdf) · [Supplement source](paper/supplement.tex) · [Lean proof index](FORMALIZATION.md) · [Zenodo](https://doi.org/10.5281/zenodo.25703082) · [Hexagon](https://hexagonmath.org/2612.09302)
 
-Can separate low-rank matrix approximations for every split of a tensor be replaced by one tensor satisfying every split at once?
-
-For each positive integer $n$, Theorem 1.1 gives a constant $C_n>0$ and a positive integer $N_n$. Let $X$ be a unit tensor on $d$ real or complex finite-dimensional factors. If every flattening has Frobenius distance at most $\varepsilon$ to the matrices of rank at most $n$, there exists a tensor $Y$ over the same field such that
+A tensor can have successive prefix ranks $2,1,2$ and still lie at least $1/\sqrt 2$ away from every tensor of flattening rank at most two across all cuts. Take two Bell pairs on four binary axes and normalize their product,
 
 $$
-\mathrm{rank}(Y_{[S]})\le n\quad\text{for every }S,\qquad
-\lVert X-Y\rVert_F\le C_n\sqrt{d}\varepsilon^{1/N_n}.
+X=\tfrac12 (|00\rangle+|11\rangle)_{12}\otimes(|00\rangle+|11\rangle)_{34}.
 $$
 
-The constants are chosen before the number and sizes of the factors. This assertion concerns matrix ranks of bipartitions. It gives neither a CP rank bound nor an efficient reconstruction algorithm. The supplement studies how to choose logarithmically many tests in advance.
+The crossing cut $13\mid24$ gives half the $4\times4$ identity matrix. Its two smallest singular values already account for a squared error of $1/2$.
+
+## Can separate approximations agree?
+
+Suppose every cut has a good rank-$n$ approximation, chosen independently for each matrix. **How close is one tensor that meets every rank bound at once?**
+
+[Theorem 1.1](paper/main.pdf) gives a power law. Fix an integer $n\ge1$. For a unit tensor $X$ on $d$ finite-dimensional real or complex factors, suppose every flattening is within Frobenius distance $\varepsilon$ of a matrix of rank at most $n$. There is a single tensor $Y$ over the same field with
+
+$$
+\operatorname{rank}(Y_{[S]})\le n\quad\text{for every }S,\qquad
+\lVert X-Y\rVert_F\le C_n\sqrt{d}\,\varepsilon^{1/N_n}.
+$$
+
+The same $C_n>0$ and positive integer $N_n$ work for both fields and every number and size of factors. The proof uses commuting matrices of bounded size to reduce the remaining constraints to a fixed polynomial system. The constants are existential. The theorem gives neither a CP rank bound nor an efficient reconstruction algorithm.
+
+## How many cuts need to be checked?
+
+There are exponentially many bipartitions. The [testing supplement](paper/supplement.pdf) shows that a fixed list of $O_n(\log d)$ cuts suffices, chosen before seeing the tensor, the local dimensions or the field. The largest error over all cuts is at most $B_n d^{b_n}$ times the largest error on the list, with $B_n,b_n>0$ depending only on $n$.
+
+The logarithm is necessary even for exact tests. If every local dimension is at least two and $d\ge2(\lfloor\log_2 n\rfloor+1)$, any fixed list forcing all the rank bounds needs at least $\lceil\log_2 d\rceil$ cuts. Two axes with identical membership strings would hide a Bell pair from every test.
 
 ## Lean development
 
