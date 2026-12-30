@@ -14,13 +14,13 @@ The crossing cut $13\mid24$ gives half the $4\times4$ identity matrix. Its two s
 
 ## Can separate approximations agree?
 
-Suppose every cut has a good rank-$n$ approximation, chosen independently for each matrix. **How close is one tensor that meets every rank bound at once?**
+Suppose every cut has a good approximation of rank at most $n$, chosen independently for each matrix. **How close is one tensor that meets every rank bound at once?**
 
 [Theorem 1.1](paper/main.pdf) gives a power law. Fix an integer $n\ge1$. For a unit tensor $X$ on $d$ finite-dimensional real or complex factors, suppose every flattening is within Frobenius distance $\varepsilon$ of a matrix of rank at most $n$. There is a single tensor $Y$ over the same field with
 
 $$
-\operatorname{rank}(Y_{[S]})\le n\quad\text{for every }S,\qquad
-\lVert X-Y\rVert_F\le C_n\sqrt{d}\,\varepsilon^{1/N_n}.
+\mathrm{rank}(Y_{[S]})\le n\quad\text{for every }S,\qquad
+\lVert X-Y\rVert_F\le C_n\sqrt{d}\varepsilon^{1/N_n}.
 $$
 
 The same $C_n>0$ and positive integer $N_n$ work for both fields and every number and size of factors. The proof uses commuting matrices of bounded size to reduce the remaining constraints to a fixed polynomial system. The constants are existential. The theorem gives neither a CP rank bound nor an efficient reconstruction algorithm.
