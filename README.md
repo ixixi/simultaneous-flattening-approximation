@@ -12,6 +12,8 @@ $$
 
 The crossing cut $13\mid24$ gives half the $4\times4$ identity matrix. Its two smallest singular values already account for a squared error of $1/2$.
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in the preprint and its testing supplement has a Lean proof. The [proof index](FORMALIZATION.md) covers all 12 results in the preprint and all five in the supplement. No proof assumes an unproved external theorem. The [audit](checks/Verify.lean) finds no transitive axiom dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Can separate approximations agree?
 
 Suppose every cut has a good approximation of rank at most $n$, chosen independently for each matrix. **How close is one tensor that meets every rank bound at once?**
@@ -33,9 +35,7 @@ The logarithm is necessary even for exact tests. If every local dimension is at 
 
 ## Lean development
 
-The Lean 4 proofs of the approximation and testing theorems assume no unproved external theorem. Lean also proves the [strong subadditivity inequality](SimApprox/Entropy/Strong.lean) used in the supplement. The [audit](checks/Verify.lean) finds no transitive axiom dependencies beyond the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
-
-The [proof index](FORMALIZATION.md) links all 12 numbered results in the preprint and all 5 in the supplement to Lean. Both PDFs include tables linking directly to this version of the proofs.
+The supplement derives its cut inequality from [strong subadditivity](SimApprox/Entropy/Strong.lean). Lean proves the inequality for four factors and [regroups the tensor axes](SimApprox/Entropy/Regroup.lean) to handle arbitrary pairs of cuts. Both PDFs include tables linking directly to this version of the proofs.
 
 | Result | Lean declarations in `SimApprox` |
 |---|---|
