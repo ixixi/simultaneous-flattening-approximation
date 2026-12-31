@@ -33,6 +33,8 @@ The logarithm is necessary even for exact tests. If every local dimension is at 
 
 ## Lean development
 
+The Lean 4 proofs of the approximation and testing theorems assume no unproved external theorem. Lean also proves the [strong subadditivity inequality](SimApprox/Entropy/Strong.lean) used in the supplement. The [audit](checks/Verify.lean) finds no transitive axiom dependencies beyond the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 The [proof index](FORMALIZATION.md) links all 12 numbered results in the preprint and all 5 in the supplement to Lean. Both PDFs include tables linking directly to this version of the proofs.
 
 | Result | Lean declarations in `SimApprox` |
@@ -41,7 +43,7 @@ The [proof index](FORMALIZATION.md) links all 12 numbered results in the preprin
 | Corollary 8.1 for small cuts | [`main_local`](SimApprox/Main.lean#L52) |
 | Theorem S1.1 for logarithmically many tests | [`main_tests`](SimApprox/Main.lean#L57), [`main_distinct_tests`](SimApprox/Main.lean#L70) |
 
-The [comparison target](Solution.lean) is Theorem 1.1 in the equivalent squared-error form (2). The [audit](checks/Verify.lean) checks the declarations of the full development.
+The [comparison target](Solution.lean) is Theorem 1.1 in the equivalent squared-error form (2). The audit covers the full development.
 
 Lean 4.37.1 and Mathlib revision `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` are pinned. From the repository root, fetch the relevant cache on first use, build the library and inspect the declaration types and axioms.
 
